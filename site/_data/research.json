@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Mutual information estimation and representation learning",
+    "group": "Signals, Information, and Algorithms Laboratory",
+    "adviser": "Dr. Jongha Ryu",
+    "description": "Researching critic design, generalized estimators, and representation-theoretic approaches to high-dimensional inference.",
+    "topics": [
+      "Information theory",
+      "Representation learning",
+      "High-dimensional inference"
+    ]
+  },
+  {
+    "title": "Optimal transport and Wasserstein gradient flows",
+    "group": "Rigollet Group",
+    "adviser": "Mara Daniels",
+    "description": "Studying transport-based dynamics and their governing differential equations, with an emphasis on connections to scientific machine learning.",
+    "topics": [
+      "Optimal transport",
+      "Gradient flows",
+      "Scientific ML"
+    ]
+  }
+]

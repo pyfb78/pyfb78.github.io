@@ -1,0 +1,26 @@
+---
+layout: base.njk
+pageTitle: Pavan K. Yeddanapudi — Research
+permalink: /research/
+navActive: /research/
+screenLabel: research
+planet: saturn
+---
+
+<section class="content" id="research">
+  <p class="planet-kicker">Saturn / research</p>
+  <h2 class="big list-head">Current research</h2>
+
+  {% for item in research %}
+    <article class="entry research-entry">
+      <p class="entry__meta"><span class="venue">{{ item.group }}</span> &middot; {{ item.adviser }}</p>
+      <h3 class="entry__title">{{ item.title }}</h3>
+      <p class="entry__blurb">{{ item.description }}</p>
+      <ul class="topic-list" aria-label="Research topics">
+        {% for topic in item.topics %}<li>{{ topic }}</li>{% endfor %}
+      </ul>
+    </article>
+  {% endfor %}
+
+  <p class="page-cta">A fuller record is available in my <a href="{{ site.cv }}" target="_blank" rel="noopener">CV &nearr;</a>.</p>
+</section>

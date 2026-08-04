@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-planet="{{ planet or 'jupiter' }}">
+  <head>
+    <meta charset="utf-8" />
+    <title>{% if pageTitle %}{{ pageTitle }}{% else %}{{ site.title }}{% endif %}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="{{ description or site.description }}" />
+    <meta name="theme-color" content="#090806" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body{% if screenLabel %} data-screen-label="{{ screenLabel }}"{% endif %}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {% if asciiScene %}<canvas id="ascii-bg" aria-hidden="true"></canvas>{% endif %}
+    {% include "nav.njk" %}
+
+    <main id="main">
+      {{ content | safe }}
+    </main>
+
+    {% if heroCanvas %}<script src="/js/ascii-brush.js"></script>{% endif %}
+    {% if asciiScene %}
+      <script src="/js/planet-scenes.js" defer></script>
+      <script src="/js/ascii-bg.js" defer></script>
+    {% endif %}
+    <script src="/js/hue.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+    <script src="/js/math.js" defer></script>
+  </body>
+</html>

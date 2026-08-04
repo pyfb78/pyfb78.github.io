@@ -1,0 +1,14 @@
+{
+  "name": "pky-planetary-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Pavan K. Yeddanapudi's Eleventy portfolio with per-page planetary ASCII scenes.",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "start": "npm run serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

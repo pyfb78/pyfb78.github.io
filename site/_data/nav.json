@@ -1,0 +1,23 @@
+[
+  {
+    "title": "home",
+    "path": "/"
+  },
+  {
+    "title": "writing",
+    "path": "/writing/"
+  },
+  {
+    "title": "research",
+    "path": "/research/"
+  },
+  {
+    "title": "contact",
+    "path": "/contact/"
+  },
+  {
+    "title": "cv",
+    "path": "/assets/Pavan_Yeddanapudi_CV.pdf",
+    "external": true
+  }
+]

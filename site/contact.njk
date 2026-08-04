@@ -1,0 +1,42 @@
+---
+layout: base.njk
+pageTitle: Pavan K. Yeddanapudi — Contact
+permalink: /contact/
+navActive: /contact/
+screenLabel: contact
+planet: earth
+---
+
+<section class="content" id="contact">
+  <p class="planet-kicker">Earth / about + contact</p>
+  <h2 class="big list-head">About &amp; contact</h2>
+
+  <div class="about-grid">
+    <div class="about-copy">
+      <p class="lead">I like problems where a clean mathematical object can guide a practical algorithm.</p>
+      <p>
+        My interests span machine learning, information theory, optimal transport, scientific machine learning,
+        and research-oriented engineering. Outside a narrow research label, I enjoy robotics and implementing ideas directly from papers.
+      </p>
+      <p>I'm based in Cambridge, Massachusetts, while studying at MIT.</p>
+    </div>
+    <figure class="portrait-wrap">
+      <img src="/assets/profile.png" alt="Portrait of Pavan K. Yeddanapudi" />
+    </figure>
+  </div>
+
+  <div class="contact-list">
+    <div class="entry">
+      <h3 class="entry__title"><a href="mailto:{{ site.email }}">Email</a></h3>
+      <p class="entry__meta">{{ site.email }}</p>
+    </div>
+    <div class="entry">
+      <h3 class="entry__title"><a href="{{ site.github }}" target="_blank" rel="noopener">GitHub</a></h3>
+      <p class="entry__meta">@pyfb78</p>
+    </div>
+    <div class="entry">
+      <h3 class="entry__title"><a href="{{ site.cv }}" target="_blank" rel="noopener">Curriculum vitae</a></h3>
+      <p class="entry__meta">Research, education, and experience</p>
+    </div>
+  </div>
+</section>
