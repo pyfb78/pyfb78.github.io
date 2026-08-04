@@ -273,83 +273,250 @@
     };
   }
 
-  function saturn(u, v) {
-    const angle = -0.1;
-    const ca = Math.cos(angle);
-    const sa = Math.sin(angle);
+  
+    function blackhole(u, v) {
+  /*
+   * Rotate the accretion disk slightly so it does not look
+   * perfectly horizontal.
+   */
+  const angle = -0.09;
+  const ca = Math.cos(angle);
+  const sa = Math.sin(angle);
 
-    const xr =
-      ca * u -
-      sa * v;
+  const x = ca * u - sa * v;
+  const y = sa * u + ca * v;
 
-    const yr =
-      sa * u +
-      ca * v;
+  /*
+   * A wide, flattened ellipse produces the accretion disk.
+   */
+  const diskRadius = Math.sqrt(
+    (x / 1.92) ** 2 +
+    (y / 0.34) ** 2
+  );
 
-    const ringRadius = Math.sqrt(
-      (xr / 1.9) ** 2 +
-      (yr / 0.42) ** 2
+  /*
+   * The event-horizon shadow is slightly elliptical because
+   * we are viewing the disk at an angle.
+   */
+  const shadowRadius = Math.sqrt(
+    (u / 0.36) ** 2 +
+    (v / 0.30) ** 2
+  );
+
+  /*
+   * Keep the disk between an inner and outer boundary.
+   */
+  const outerDisk =
+    1 - smoothstep(
+      0.91,
+      1.10,
+      diskRadius
     );
 
-    const inRing =
-      ringRadius > 0.48 &&
-      ringRadius < 1.03;
+  const innerDisk =
+    smoothstep(
+      0.27,
+      0.39,
+      diskRadius
+    );
 
-    const sphereR = 0.72;
+  let diskMask =
+    outerDisk *
+    innerDisk;
 
-    const sphere =
-      u * u +
-      v * v <
-      sphereR * sphereR;
+  /*
+   * Cut the dark central shadow out of the disk.
+   */
+  const shadowMask =
+    1 - smoothstep(
+      0.80,
+      1.05,
+      shadowRadius
+    );
 
-    const frontRing =
-      inRing &&
-      yr > 0.015;
+  diskMask *=
+    1 - shadowMask;
 
-    if (
-      inRing &&
-      (!sphere || frontRing)
-    ) {
-      const cassini =
-        Math.abs(
-          ringRadius - 0.79
-        );
+  /*
+   * Dense turbulent gas texture.
+   */
+  const turbulence =
+    fbm(
+      x * 9 + 12,
+      y * 42 + 7
+    ) - 0.5;
 
-      const grain =
-        fbm(
-          xr * 9,
-          yr * 45
-        ) - 0.5;
+  const fineTurbulence =
+    fbm(
+      x * 22 + 31,
+      y * 96 + 18
+    ) - 0.5;
 
-      let value =
-        0.4 +
-        Math.sin(
-          ringRadius * 95
-        ) * 0.09 +
-        grain * 0.16;
+  /*
+   * Long circular filaments create the streaked appearance
+   * of fast-moving matter.
+   */
+  const filament =
+    0.5 +
+    0.5 *
+    Math.sin(
+      diskRadius * 126 +
+      turbulence * 11 +
+      fineTurbulence * 4
+    );
 
-      if (cassini < 0.025) {
-        value *= 0.28;
-      }
+  /*
+   * Doppler beaming: one side of the disk appears brighter
+   * because its matter is moving toward the viewer.
+   */
+  const doppler =
+    clamp(
+      0.54 -
+      x * 0.34
+    );
 
-      value +=
-        smoothstep(
-          0.48,
-          0.56,
-          ringRadius
-        ) * 0.12;
+  const hotInnerDisk =
+    Math.exp(
+      -(
+        (
+          diskRadius -
+          0.40
+        ) ** 2
+      ) / 0.018
+    );
 
-      return {
-        value: clamp(value),
-        color: clamp(
-          0.2 +
-          value * 0.8
-        ),
-        alpha: frontRing
-          ? 0.95
-          : 0.66,
-      };
-    }
+  let value =
+    diskMask *
+    (
+      0.13 +
+      filament * 0.23 +
+      turbulence * 0.20 +
+      fineTurbulence * 0.08 +
+      doppler * 0.34 +
+      hotInnerDisk * 0.30
+    );
+
+  /*
+   * Thin bright photon ring immediately surrounding
+   * the black-hole shadow.
+   */
+  const photonRing =
+    Math.exp(
+      -(
+        (
+          shadowRadius -
+          1.025
+        ) ** 2
+      ) / 0.005
+    );
+
+  value +=
+    photonRing * 0.92;
+
+  /*
+   * Gravitationally lensed light arcs above and below
+   * the central shadow.
+   */
+  const lensEllipse = Math.sqrt(
+    (u / 0.73) ** 2 +
+    (v / 0.43) ** 2
+  );
+
+  const lensRing =
+    Math.exp(
+      -(
+        (
+          lensEllipse -
+          1
+        ) ** 2
+      ) / 0.014
+    );
+
+  const lensVisibility =
+    1 -
+    smoothstep(
+      0.48,
+      0.92,
+      Math.abs(u)
+    );
+
+  value +=
+    lensRing *
+    lensVisibility *
+    0.35;
+
+  /*
+   * Subtle polar jets emerging vertically from the core.
+   */
+  const jetWidth =
+    Math.exp(
+      -(u * u) / 0.006
+    );
+
+  const jetStart =
+    smoothstep(
+      0.36,
+      0.56,
+      Math.abs(v)
+    );
+
+  const jetEnd =
+    1 -
+    smoothstep(
+      1.05,
+      1.48,
+      Math.abs(v)
+    );
+
+  const jetTexture =
+    0.45 +
+    fbm(
+      u * 25 + 5,
+      v * 18 + 20
+    ) * 0.35;
+
+  const jet =
+    jetWidth *
+    jetStart *
+    jetEnd *
+    jetTexture;
+
+  value +=
+    jet * 0.24;
+
+  /*
+   * Preserve the completely dark event horizon.
+   */
+  if (
+    shadowRadius < 0.78 &&
+    photonRing < 0.04
+  ) {
+    return null;
+  }
+
+  value = clamp(value);
+
+  if (value < 0.055) {
+    return null;
+  }
+
+  const color = clamp(
+    0.10 +
+    value * 0.78 +
+    photonRing * 0.22 +
+    hotInnerDisk * 0.12 +
+    doppler * 0.06
+  );
+
+  return {
+    value,
+    color,
+    alpha: clamp(
+      0.60 +
+      value * 0.40
+    ),
+  };
+}
 
     if (!sphere) return null;
 
@@ -675,11 +842,11 @@
   }
 
   const samplers = {
-    jupiter,
-    saturn,
-    earth,
-    luna,
-  };
+  jupiter,
+  saturn: blackhole,
+  earth,
+  luna,
+};
 
   function buildCells() {
     cells = [];
