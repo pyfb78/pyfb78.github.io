@@ -14,9 +14,9 @@ heroCanvas: false
   <div class="inner">
     <p class="kicker">MIT &middot; Artificial Intelligence + Mathematics</p>
 
-    <h1>
-      Building theory into<br />
-      <span class="mark">working systems.</span>
+    <h1 id="rotating-headline">
+      <span id="headline-first">Building theory into</span><br />
+      <span class="mark" id="headline-second">working systems.</span>
     </h1>
 
     <p class="sub">
@@ -37,3 +37,63 @@ heroCanvas: false
     </p>
   </div>
 </header>
+
+<script>
+  (() => {
+    const headline = document.getElementById('rotating-headline');
+    const firstLine = document.getElementById('headline-first');
+    const secondLine = document.getElementById('headline-second');
+
+    if (!headline || !firstLine || !secondLine) return;
+
+    const options = [
+      {
+        first: 'Building theory into',
+        second: 'working systems.',
+      },
+      {
+        first: 'Decoding meaning from',
+        second: 'life\u2019s noise.',
+      },
+    ];
+
+    let currentIndex = Math.random() < 0.5 ? 0 : 1;
+
+    const renderHeadline = () => {
+      firstLine.textContent = options[currentIndex].first;
+      secondLine.textContent = options[currentIndex].second;
+    };
+
+    renderHeadline();
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (reducedMotion) return;
+
+    headline.style.transition =
+      'opacity 260ms ease, transform 260ms ease';
+
+    const scheduleNextChange = () => {
+      const delay = 4500 + Math.random() * 3500;
+
+      window.setTimeout(() => {
+        headline.style.opacity = '0';
+        headline.style.transform = 'translateY(5px)';
+
+        window.setTimeout(() => {
+          currentIndex = currentIndex === 0 ? 1 : 0;
+          renderHeadline();
+
+          headline.style.opacity = '1';
+          headline.style.transform = 'translateY(0)';
+
+          scheduleNextChange();
+        }, 260);
+      }, delay);
+    };
+
+    scheduleNextChange();
+  })();
+</script>
