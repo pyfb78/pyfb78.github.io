@@ -14,7 +14,12 @@
   --serif: "EB Garamond", Georgia, "Times New Roman", serif;
 }
 :root[data-planet="jupiter"] { --bg:#0b0806; --bg-rgb:11,8,6; --accent:#d49a65; --accent2:#efc79d; }
-:root[data-planet="saturn"]  { --bg:#090806; --bg-rgb:9,8,6; --accent:#c9aa68; --accent2:#ead8a6; }
+:root[data-planet="saturn"] {
+  --bg: #08040c;
+  --bg-rgb: 8, 4, 12;
+  --accent: #f07a45;
+  --accent2: #cb73e8;
+}
 :root[data-planet="earth"]   { --bg:#050d0c; --bg-rgb:5,13,12; --accent:#5fb492; --accent2:#78b9cf; }
 :root[data-planet="luna"]    { --bg:#090a0c; --bg-rgb:9,10,12; --accent:#b9bdc5; --accent2:#e8e9ed; }
 
