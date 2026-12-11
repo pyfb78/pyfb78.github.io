@@ -4,6 +4,9 @@ pagination:
   size: 1
   alias: address
 aliases:
+  - from: /cv/
+    siteKey: cv
+    title: Curriculum vitae
   - from: /research/
     to: "/about-me/"
     title: About me
@@ -16,14 +19,15 @@ aliases:
 permalink: "{{ address.from }}"
 eleventyExcludeFromCollections: true
 ---
+{% set destination = address.to or site[address.siteKey] %}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ address.title }} · {{ site.title }}</title>
-  <link rel="canonical" href="{{ site.url }}{{ address.to }}">
-  <meta http-equiv="refresh" content="0;url={{ address.to }}">
+  <link rel="canonical" href="{{ site.url }}{{ destination }}">
+  <meta http-equiv="refresh" content="0;url={{ destination }}">
 </head>
-<body><a href="{{ address.to }}">Continue to {{ address.title }}</a></body>
+<body><a href="{{ destination }}">Continue to {{ address.title }}</a></body>
 </html>
