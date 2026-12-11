@@ -96,6 +96,7 @@ footer { border-top: 1px solid var(--line); color: var(--faint); display: flex; 
 .page-head h1 { margin: 0 0 1.5rem; font-size: clamp(3rem, 5vw, 5rem); letter-spacing: -.035em; }
 .reading h2 { font-size: 2rem; }
 .post .page-head { margin-top: 1.5rem; }
+.post .reading a { overflow-wrap: anywhere; }
 .reading img { max-width: 100%; height: auto; }
 .portrait { width: 27%; float: right; margin: .2rem 0 1rem 1.3rem; }
 .reading pre, .reading eqn, .reading .katex-display { overflow-x: auto; max-width: 100%; }
