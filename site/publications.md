@@ -1,6 +1,6 @@
 ---
 layout: page.njk
-sky: blackhole
+sky: moon
 title: Papers
 permalink: /papers/
 ---

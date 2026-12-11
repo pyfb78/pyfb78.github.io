@@ -1,5 +1,5 @@
 ---
-sky: milkyway
+sky: blackhole
 layout: page.njk
 title: Pavan K. Yeddanapudi
 ---
