@@ -2,4 +2,21 @@
 layout: page.njk
 navActive: /blogs/
 ---
-{% include "blog-list.njk" %}
+{% set posts = collections.thoughts if navActive == '/thoughts/' else collections.posts %}
+{% set topics = collections.thoughtTopics if navActive == '/thoughts/' else collections.blogTopics %}
+<nav class="topics" aria-label="Filter {{ title | lower }} by topic">
+  <a href="{{ navActive }}"{% if not topic %} aria-current="page"{% endif %}>All</a>
+  {% for entry in topics %}
+  <a href="{{ navActive }}topic/{{ entry.slug }}/"{% if topic.slug == entry.slug %} aria-current="page"{% endif %}>{{ entry.label | escape }}</a>
+  {% endfor %}
+</nav>
+{% if topic %}{% set posts = topic.posts %}{% endif %}
+{% for post in posts %}
+<article class="record"><small>{{ post.date | longDate }}{% if post.data.draft %} · Draft{% endif %}</small>
+<h2><a href="{{ post.url }}">{{ post.data.title | escape }}</a></h2>
+{% if post.data.blurb %}<p>{{ post.data.blurb | escape }}</p>{% endif %}
+{% set tags = post.data.tags %}{% include "post-tags.njk" %}
+</article>
+{% else %}
+<p>{% if topic %}No posts tagged “{{ topic.label | escape }}” yet.{% elif navActive == '/thoughts/' %}No public thoughts yet.{% else %}No blog posts yet.{% endif %}</p>
+{% endfor %}

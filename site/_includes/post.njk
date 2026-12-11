@@ -3,7 +3,7 @@ layout: base.njk
 navActive: /blogs/
 ---
 <article class="post">
-  <a href="/blogs/">← All blogs</a>
+  <a href="{{ navActive }}">← All {{ navActive | replace("/", "") }}</a>
   <header class="page-head">
   <h1>{{ title | escape }}</h1>
     <small>{{ page.date | longDate }}{% if draft %} · Draft{% endif %}{% if readingTime %} · {{ readingTime | escape }}{% endif %}{% if updated %} · Updated {{ updated | longDate }}{% endif %}</small>

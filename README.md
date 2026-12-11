@@ -15,21 +15,21 @@ Open the local address printed by Eleventy (usually http://localhost:8080). Run 
 
 ## Editing the site
 
-- Edit the Markdown pages in `site/`. Home, Papers, Blogs, Thoughts, and About me each have their own page and sky. Blog topic archives and individual posts have their own pages.
+- Edit the Markdown pages in `site/`. Home, Papers, Blogs, Thoughts, and About me each have their own page and sky. Blogs and Thoughts each have topic archives and individual entry pages.
 - Edit the About me page in `site/about-me.md` and the bibliography in `site/publications.md`.
 - Put project descriptions in `site/projects.md`. The full CV is `assets/Pavan_Yeddanapudi_CV.pdf`. Update `site/cv.md` when replacing the PDF.
 - Site metadata and the navigation are in `site/_data/`. Reusable layouts are in `site/_includes/`, and theme styles are in `site/css/styles.css`.
 - The animated full-viewport skies live in `site/js/observatory.js`. They respond to pointer movement and honor reduced-motion preferences. Supporting pages select their ASCII illustrations through the `sky` front matter field. The illustrations are generated at build time in `site/_data/skies.js`. The About page uses the optimized portrait in `site/media/`.
 
-## Adding a note
+## Adding a blog post or thought
 
-Create a file such as `site/posts/example.md`. Its filename gives it the URL `/posts/example/`, and dated notes appear newest first on the Blogs page and under each of their topic tags.
+Create `site/posts/example.md` for a blog post at `/posts/example/`, or `site/thoughts/example.md` for a thought at `/thoughts/example/`. Each section lists its own entries newest first and links to them from their topic pages. Use the same front matter for either section.
 
 ```markdown
 ---
 title: An example note
 date: 2026-06-28
-blurb: A short description for the blog index.
+blurb: A short description for the section index.
 tags: [Optimization, Scaling laws]
 draft: true
 ---
