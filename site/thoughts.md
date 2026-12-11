@@ -1,6 +1,6 @@
 ---
 layout: page.njk
-sky: milkyway
+sky: moon
 title: Thoughts
 permalink: /thoughts/
 ---

@@ -1,6 +1,6 @@
 ---
 layout: page.njk
-sky: moon
+sky: sun
 title: Papers
 permalink: /papers/
 ---
