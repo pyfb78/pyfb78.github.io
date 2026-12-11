@@ -16,7 +16,7 @@
   {% include "sky.njk" %}
   <div class="shell">
     {% include "nav.njk" %}
-    <main id="main">{{ content | safe }}</main>
+    <main id="main">{{ content | readingLines | safe }}</main>
   </div>
 </body>
 </html>

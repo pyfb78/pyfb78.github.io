@@ -1,3 +1,4 @@
+const posthtml = require("posthtml");
 const markdownIt = require("markdown-it");
 const texmath = require("markdown-it-texmath");
 const katex = require("katex");
@@ -7,6 +8,16 @@ module.exports = function (config) {
     engine: katex,
     delimiters: ["dollars", "brackets"],
   });
+  // Inline fragments follow the actual line breaks, even around a floated portrait.
+  config.addFilter("readingLines", html => posthtml([
+    tree => tree.walk(node => {
+      if (/^(p|h[1-6]|li)$/.test(node.tag) && node.content &&
+          !node.content.some(child => /^(p|ul|ol|div|pre|eqn)$/.test(child.tag))) {
+        node.content = [{ tag: "span", attrs: { class: "reading-line" }, content: node.content }];
+      }
+      return node;
+    }),
+  ]).process(html, { sync: true }).html);
   config.setLibrary("md", markdown);
   config.addPassthroughCopy({
     "node_modules/@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2": "fonts/dm-sans-bold.woff2",

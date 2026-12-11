@@ -60,22 +60,25 @@ body {
   margin-block: .75rem 1.5rem;
   text-align: center;
 }
-/* Paint a narrow, feathered clearance around each letter over the star field. */
-.shell, .topbar button {
-  -webkit-text-stroke: 2.5px var(--paper);
-  paint-order: stroke fill;
-  text-shadow: 0 0 2px var(--paper), 0 0 3px var(--paper), 0 0 4px var(--paper);
+/* Each inline fragment protects one line of type, including its spaces. */
+:root { --line-paper: color-mix(in srgb, var(--paper) 84%, transparent); }
+.reading-line, .citation > .venue, .citation > div > a, .topbar a,
+.topbar button, .record small, .reading > a, .post > a, .page-label small {
+  background-color: var(--line-paper);
+  box-shadow: 0 0 .22em .08em var(--line-paper);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
-.profile-links a, .topics a, .katex, code { -webkit-text-stroke: 0; text-shadow: none; }
+.citation > .venue { justify-self: start; }
 .page-label p { max-width: 42ch; margin: .65rem auto 0; font-weight: 700; }
-.page-label small { display: block; margin-top: .6rem; }
+.page-label small { display: inline-block; margin-top: .6rem; }
 .page-label .post-tags, .home .profile-links { justify-content: center; }
 .topbar, .topics, .profile-links, .post-tags { display: flex; flex-wrap: wrap; align-items: baseline; }
 .topbar { gap: .25rem clamp(.65rem, 2vw, 1.6rem); margin-bottom: 0; }
 .topbar a, .topbar button { color: var(--ink); font: var(--small-size)/1.6 "DM Sans", system-ui, sans-serif; }
 .topbar a { padding-block: .15rem; text-decoration: none; }
 .topbar a[aria-current], .topbar a:hover { text-decoration: underline; text-underline-offset: .35em; }
-.topbar button { margin-left: auto; border: 0; background: transparent; cursor: pointer; }
+.topbar button { margin-left: auto; border: 0; cursor: pointer; }
 .profile-links, .topics { gap: .4rem; margin: .9rem 0 1.35rem; }
 .profile-links a, .topics a { padding: .15rem .6rem; border-radius: .18rem; background: var(--tab); font-size: var(--small-size); text-decoration: none; }
 .profile-links a:hover, .topics a:hover, .topics a[aria-current] { background: var(--active); color: var(--active-ink); }
@@ -100,7 +103,7 @@ p { margin: 0 0 1rem; }
 .reading > :last-child { margin-bottom: 0; }
 .reading img { max-width: 100%; height: auto; }
 .portrait { width: 27%; float: right; margin: .2rem 0 1rem 1.3rem; }
-.post > a { display: block; max-width: 40rem; margin: 1rem auto 0; font-size: var(--small-size); }
+.post > a { display: table; max-width: 40rem; margin: 1rem auto 0; font-size: var(--small-size); }
 .reading pre, .reading eqn, .reading .katex-display { overflow-x: auto; max-width: 100%; }
 .reading eqn { display: block; text-align: center; padding: .5em 0; }
 @media (max-width: 36rem) {
@@ -113,6 +116,6 @@ p { margin: 0 0 1rem; }
   body { background: white; color: black; }
   .shell { width: auto; }
   .page-head { min-height: auto; text-align: start; display: block; padding: 0; }
-  .shell { -webkit-text-stroke: 0; text-shadow: none; }
+  :root { --line-paper: transparent; }
   a { color: inherit; }
 }
