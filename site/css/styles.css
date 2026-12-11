@@ -66,6 +66,12 @@ body {
   background: var(--colors);
   background-clip: text;
 }
+.interior .object {
+  left: 17vw;
+  top: 16vh;
+  font-size: clamp(4px, min(.74vw, .92vh), 20px);
+  opacity: .78;
+}
 :root[data-theme="light"] .object { filter: saturate(1.2) brightness(.81); }
 .shell { position: relative; width: min(650px, calc(100% - 3rem)); margin-inline: auto; padding: 1.5rem 0 4rem; }
 nav { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; margin-bottom: 2.2rem; }
@@ -87,17 +93,11 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .skip { position: absolute; z-index: 2; top: -5rem; left: 1rem; padding: .35rem .7rem; background: var(--tab); }
 .skip:focus { top: .5rem; }
-main { position: relative; isolation: isolate; overflow-wrap: break-word; }
-/* Fade only the sky immediately beneath the text. */
-main::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -.7rem -1rem;
-  background: var(--paper);
-  opacity: .94;
-  filter: blur(1.1rem);
-  pointer-events: none;
+/* Draw the contour underneath the letter fill so fine strokes stay intact. */
+main {
+  overflow-wrap: break-word;
+  -webkit-text-stroke: 3px var(--paper);
+  paint-order: stroke fill;
 }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
 h1 { font-size: clamp(2.125rem, 4vw, 2.75rem); margin: 0 0 1.4rem; }
@@ -120,11 +120,12 @@ p { margin: 0 0 1rem; }
   nav { gap: .32rem; margin-bottom: 1.85rem; }
   nav a, nav button { font-size: .94rem; }
   .object { left: 7vw; top: 19vh; font-size: clamp(4.7px, 1.28vw, 8px); }
+  .interior .object { left: 4vw; top: 20vh; font-size: clamp(3px, 1vw, 7px); }
 }
 @media print {
   .sky, nav, .skip { display: none; }
   body { background: white; color: black; }
   .shell { width: auto; }
-  main::before { display: none; }
+  main { -webkit-text-stroke: 0; }
   a { color: inherit; }
 }
