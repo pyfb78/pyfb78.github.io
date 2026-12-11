@@ -25,8 +25,8 @@
 }
 * { box-sizing: border-box; }
 body {
-  --reading-width: min(40.625rem, calc(100% - 2.5rem));
-  --gutter: max(1.25rem, calc((100% - 72rem) / 2));
+  --reading-width: min(39rem, 43vw);
+  --gutter: clamp(1.25rem, 5vw, 6rem);
   position: relative;
   margin: 0;
   min-height: 100vh;
@@ -36,17 +36,14 @@ body {
 }
 .sky {
   position: fixed;
-  inset: 0;
+  inset: 0 0 0 calc(var(--gutter) + var(--reading-width) + 2vw);
+  container-type: size;
   overflow: hidden;
   display: grid;
   grid-template: 100% / 100%;
   place-items: center;
   pointer-events: none;
   user-select: none;
-  /* Leave the sky sharp. Increase its intensity beyond the reading measure. */
-  mask-image: linear-gradient(to right,
-    rgb(0 0 0 / 24%) calc(var(--gutter) + var(--reading-width)),
-    black calc(var(--gutter) + var(--reading-width) + 15vw));
   --colors: linear-gradient(135deg, #7278ff 21%, #cc69ff 37%, #ff73a9 49%, #ffae7e 57%, #50ebed 70%, #719aff 85%);
 }
 .sky-blackhole { --colors: linear-gradient(155deg, #8738eb 18%, #e44f9b 38%, #ffa25f 50%, #ffda93 58%, #e45687 74%); }
@@ -61,26 +58,20 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  font-size: max(.71vw, .94vh);
+  font-size: max(.71cqw, .94cqh);
   color: var(--stars);
 }
 .object {
-  position: relative;
-  left: 19vw;
-  top: 13vh;
-  font-size: clamp(5px, min(.89vw, 1.08vh), 22px);
+  /* Fit the 216-column drawing to its own region in either orientation. */
+  font-size: min(.77cqw, 1.2cqh);
   font-weight: bold;
   color: transparent;
   background: var(--colors);
   background-clip: text;
+  filter: brightness(1.25) saturate(1.15);
+  text-shadow: 0 0 .22em rgb(255 208 179 / 30%);
 }
-.interior .object {
-  left: 19vw;
-  top: 16vh;
-  font-size: clamp(4px, min(.74vw, .92vh), 20px);
-  opacity: .78;
-}
-:root[data-theme="light"] .object { filter: saturate(1.2) brightness(.81); }
+:root[data-theme="light"] .object { filter: saturate(1.25) brightness(.72); text-shadow: none; }
 .shell { position: relative; width: var(--reading-width); margin-inline-start: var(--gutter); padding: 1.5rem 0 4rem; }
 .topbar, .topics, .profile-links, .post-tags { display: flex; flex-wrap: wrap; align-items: baseline; }
 .topbar { gap: .25rem clamp(.65rem, 2vw, 1.6rem); margin-bottom: 2.2rem; }
@@ -117,19 +108,19 @@ p { margin: 0 0 1rem; }
 .post .page-head { margin-bottom: 1.5rem; }
 .reading pre, .reading eqn, .reading .katex-display { overflow-x: auto; max-width: 100%; }
 .reading eqn { display: block; text-align: center; padding: .5em 0; }
-@media (max-width: 700px) {
-  body { --mobile-sky: min(73vw, 23rem); }
-  .shell { padding-block: 1.15rem var(--mobile-sky); }
+@media (max-width: 56rem) {
+  body { --gutter: clamp(1.25rem, 4vw, 2rem); }
+  .shell { width: min(39rem, calc(100% - 2 * var(--gutter))); margin-inline: auto; padding-top: 1.15rem; }
   .sky {
-    position: absolute;
-    align-items: end;
-    mask-image: linear-gradient(to top, black 0, black calc(var(--mobile-sky) * .7),
-      rgb(0 0 0 / 24%) var(--mobile-sky));
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(12rem, 58vw, 21rem);
+    margin-block: .5rem 1.25rem;
   }
   .topbar { gap: .35rem .7rem; margin-bottom: 1.85rem; }
   .topbar a, .topbar button { font-size: .92rem; }
   .citation { grid-template-columns: 1fr; gap: .15rem; }
-  .object, .interior .object { left: 3vw; top: auto; bottom: 0; font-size: min(.96vw, 5.5px); }
 }
 @media print {
   .sky, nav, .skip { display: none; }
