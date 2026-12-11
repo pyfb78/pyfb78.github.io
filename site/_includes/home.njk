@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+<script>
+  const formerSections = { "#about-me": "/about-me/", "#papers": "/papers/", "#blogs": "/blogs/", "#thoughts": "/thoughts/" };
+  if (Object.hasOwn(formerSections, location.hash)) location.replace(formerSections[location.hash]);
+</script>
+<section id="home" aria-labelledby="intro-title">
+  <div class="hero">
+    <div class="intro">
+      <p class="eyebrow"><span class="location-dot" aria-hidden="true"></span> Cambridge, Massachusetts</p>
+      <h1 id="intro-title">Pavan K.<br>Yeddanapudi</h1>
+      <p class="lede">I’m an MIT undergraduate studying artificial intelligence and mathematics.</p>
+      {% include "profile-links.njk" %}
+    </div>
+
+  </div>
+</section>
+<footer><span>{{ site.title }}</span><a href="#home">Back to top ↑</a></footer>

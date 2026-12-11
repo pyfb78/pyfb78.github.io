@@ -1,6 +1,22 @@
 [
-  { "title": "Home", "path": "/" },
-  { "title": "Papers", "path": "/papers/" },
-  { "title": "Blogs", "path": "/blogs/" },
-  { "title": "Thoughts", "path": "/thoughts/" }
+  {
+    "title": "Home",
+    "path": "/"
+  },
+  {
+    "title": "Papers",
+    "path": "/papers/"
+  },
+  {
+    "title": "Blogs",
+    "path": "/blogs/"
+  },
+  {
+    "title": "Thoughts",
+    "path": "/thoughts/"
+  },
+  {
+    "title": "About me",
+    "path": "/about-me/"
+  }
 ]

@@ -4,10 +4,8 @@ sky: sun
 title: Papers
 permalink: /papers/
 ---
-## 2026
-
 <article class="citation">
-<span class="venue">ICLR ’26</span>
+<span class="venue">ICLR 2026</span>
 <div>
 <a href="https://openreview.net/forum?id=JodkBXWgbA"><strong>Contrastive Predictive Coding Done Right for Mutual Information Estimation</strong></a>
 <p>J. Jon Ryu, <strong>Pavan Yeddanapudi</strong>, Xiangxiang Xu, and Gregory W. Wornell.</p>

@@ -183,14 +183,19 @@ const stars = Array.from({ length: 110 }, (_, row) =>
   }).join('')
 ).join('\n');
 
-module.exports = {
-  stars,
-  nebula: plate(nebula, 11),
-  blackhole: plate(blackHole, 22),
-  saturn: plate(saturn, 33),
-  moon: plate(moon, 44),
-  earth: plate(earth, 55),
-  comet: plate(comet, 66),
-  milkyway: plate(milkyWay, 77),
-  sun: plate(sun, 88),
+module.exports = async function () {
+  const { oumuamuaAt } = await import('../js/oumuamua.mjs');
+  const oumuamua = oumuamuaAt(0);
+  return {
+    oumuamua: plate((x, y) => oumuamua(.966 * x - .259 * y, .259 * x + .966 * y), 99),
+    stars,
+    nebula: plate(nebula, 11),
+    blackhole: plate(blackHole, 22),
+    saturn: plate(saturn, 33),
+    moon: plate(moon, 44),
+    earth: plate(earth, 55),
+    comet: plate(comet, 66),
+    milkyway: plate(milkyWay, 77),
+    sun: plate(sun, 88),
+  };
 };

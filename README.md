@@ -15,11 +15,11 @@ Open the local address printed by Eleventy (usually http://localhost:8080). Run 
 
 ## Editing the site
 
-- Edit the Markdown pages in `site/`. Their front matter selects a layout and permalink. The blog index lives at `/blogs/`.
-- Edit the homepage’s About me section in `site/index.md` and the bibliography in `site/publications.md`.
+- Edit the Markdown pages in `site/`. Home, Papers, Blogs, Thoughts, and About me each have their own page and sky. Blog topic archives and individual posts have their own pages.
+- Edit the About me page in `site/about-me.md` and the bibliography in `site/publications.md`.
 - Put project descriptions in `site/projects.md`. The full CV is `assets/Pavan_Yeddanapudi_CV.pdf`. Update `site/cv.md` when replacing the PDF.
 - Site metadata and the navigation are in `site/_data/`. Reusable layouts are in `site/_includes/`, and theme styles are in `site/css/styles.css`.
-- The original assets remain in `assets/`. Each page selects its ASCII illustration through the `sky` front matter field. The illustrations are generated at build time in `site/_data/skies.js`. The About page uses the optimized portrait in `site/media/`.
+- The animated full-viewport skies live in `site/js/observatory.js`. They respond to pointer movement and honor reduced-motion preferences. Supporting pages select their ASCII illustrations through the `sky` front matter field. The illustrations are generated at build time in `site/_data/skies.js`. The About page uses the optimized portrait in `site/media/`.
 
 ## Adding a note
 
