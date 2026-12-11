@@ -1,12 +1,11 @@
 ---
 sky: blackhole
-layout: research.njk
+layout: page.njk
 title: Research
-description: I like problems where a clean mathematical object can guide a practical algorithm.
 permalink: /research/
 ---
-## Publication
+I’m interested in the science of machine learning, especially what we can predict about training. I like studying scaling laws because they connect model performance to quantities we can vary, like model size, training data, and compute.
 
-[Contrastive Predictive Coding Done Right for Mutual Information Estimation](https://arxiv.org/abs/2510.25983)
+On the optimization side, I’m interested in how the choice of optimizer changes training. Central flows are one way I’d like to study those dynamics over many updates.
 
-J. Jon Ryu, P. K. Yeddanapudi, Xiangxiang Xu, and Gregory W. Wornell. *International Conference on Learning Representations*, 2026.
+I’m also curious about the connection to Kolmogorov complexity. If a pattern has a short description, does that help explain when a model will learn it or how well it will generalize?

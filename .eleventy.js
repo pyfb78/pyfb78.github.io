@@ -32,8 +32,6 @@ module.exports = function (config) {
   }));
   config.addCollection("posts", (collection) => collection
     .getFilteredByGlob("site/posts/*.md").sort((a, b) => b.date - a.date));
-  config.addCollection("areas", (collection) => collection
-    .getFilteredByGlob("site/areas/*.md").sort((a, b) => a.data.order - b.data.order));
   return {
     dir: { input: "site", output: "_site" },
     markdownTemplateEngine: false,

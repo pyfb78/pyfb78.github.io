@@ -1,0 +1,4 @@
+<div class="sky sky-{{ sky or 'moon' }}" aria-hidden="true">
+  <pre class="stars">{{ skies.stars }}</pre>
+  <pre class="object">{{ skies[sky or 'moon'] | escape }}</pre>
+</div>

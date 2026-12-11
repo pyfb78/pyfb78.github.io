@@ -4,7 +4,7 @@ navActive: /writing/
 ---
 <article class="post">
   <a href="/writing/">← All writing</a>
-  <header class="page-head">{% include "plate.njk" %}
+  <header class="page-head">
   <h1>{{ title | escape }}</h1>
     <small>{{ page.date | longDate }}{% if draft %} · Draft{% endif %}{% if readingTime %} · {{ readingTime | escape }}{% endif %}{% if updated %} · Updated {{ updated | longDate }}{% endif %}</small>
   </header>

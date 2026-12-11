@@ -1,4 +1,4 @@
-// Sample each sky onto a monospace grid at build time so the plates also work offline.
+// Sample each sky onto a monospace grid at build time for a static, full-page background.
 const width = 216;
 const height = 83;
 const glyphs = "  ..,:;!i+=vxouzCO0Q@";
@@ -108,6 +108,14 @@ function comet(x, y) {
     * (.42 + cloud(x * 10, y * 15)) : 0);
 }
 
+function galaxy(x, y) {
+  const u = x + .5 * y, v = (y - .35 * x) * 1.5;
+  const r = hypot(u, v);
+  const curl = atan2(v, u) - 4.2 * Math.log(r + .12);
+  const arms = (.5 + .5 * cos(2 * curl)) ** 3;
+  return exp(-r * r * 27) + arms * exp(-r * 1.7) * (.6 + cloud(x * 7, y * 7));
+}
+
 const fern = [
   '                     /',
   '                ,   /,',
@@ -136,7 +144,7 @@ function plate(sample, seed) {
       const light = sample(x, y);
       if (light > .085)
         return glyphs[Math.min(glyphs.length - 1, Math.floor(light * (.82 + grain * .35) * glyphs.length))];
-      return grain > .997 ? '+' : grain > .986 ? '.' : ' ';
+      return ' ';
     }));
   function stamp(lines, left, top) {
     lines.forEach((line, r) => [...line].forEach((ch, c) => {
@@ -157,11 +165,22 @@ function plate(sample, seed) {
   return grid.map(row => row.join('').trimEnd()).join('\n');
 }
 
+const stars = Array.from({ length: 110 }, (_, row) =>
+  Array.from({ length: 240 }, (_, col) => {
+    const light = hash(col, row);
+    if (light > .9988) return '+';
+    if (light > .9965) return '*';
+    return light > .975 ? '.' : ' ';
+  }).join('')
+).join('\n');
+
 module.exports = {
-  nebula: { label: 'Emission nebula', figure: '01', art: plate(nebula, 11) },
-  blackhole: { label: 'Black hole', figure: '02', art: plate(blackHole, 22) },
-  saturn: { label: 'Saturn', figure: '03', art: plate(saturn, 33) },
-  moon: { label: 'Lunar surface', figure: '04', art: plate(moon, 44) },
-  earth: { label: 'Earth & ferns', figure: '05', art: plate(earth, 55) },
-  comet: { label: 'Comet', figure: '06', art: plate(comet, 66) },
+  stars,
+  nebula: plate(nebula, 11),
+  blackhole: plate(blackHole, 22),
+  saturn: plate(saturn, 33),
+  moon: plate(moon, 44),
+  earth: plate(earth, 55),
+  comet: plate(comet, 66),
+  galaxy: plate(galaxy, 77),
 };

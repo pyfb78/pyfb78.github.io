@@ -16,7 +16,7 @@ Open the local address printed by Eleventy (usually http://localhost:8080). Run 
 ## Editing the site
 
 - Edit the Markdown pages in `site/`. Their front matter selects a layout and permalink. The blog index lives at `/writing/`.
-- Edit research entries in `site/areas/`. The Research page lists the entries in the specified order, with their organization and full Markdown text. The filename supplies its link fragment.
+- Edit the research overview in `site/research.md` and the bibliography in `site/publications.md`.
 - Put project descriptions in `site/projects.md`. The full CV is `assets/Pavan_Yeddanapudi_CV.pdf`. Update `site/cv.md` when replacing the PDF.
 - Site metadata and the navigation are in `site/_data/`. Reusable layouts are in `site/_includes/`, and theme styles are in `site/css/styles.css`.
 - The original assets remain in `assets/`. Each page selects its ASCII illustration through the `sky` front matter field. The illustrations are generated at build time in `site/_data/skies.js`. The About page uses the optimized portrait in `site/media/`.

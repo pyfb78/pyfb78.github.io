@@ -13,10 +13,10 @@
 </head>
 <body class="{% if page.url == '/' %}home{% else %}interior{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
+  {% include "sky.njk" %}
   <div class="shell">
     {% include "nav.njk" %}
     <main id="main">{{ content | safe }}</main>
-    <footer><span>{{ site.author }}</span><div><a href="mailto:{{ site.email }}">Email ↗</a><a href="{{ site.github }}">GitHub ↗</a></div></footer>
   </div>
 </body>
 </html>
