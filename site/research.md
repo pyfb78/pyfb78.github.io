@@ -1,5 +1,5 @@
 ---
-sky: blackhole
+sky: sun
 layout: page.njk
 title: Research
 permalink: /research/

@@ -108,12 +108,21 @@ function comet(x, y) {
     * (.42 + cloud(x * 10, y * 15)) : 0);
 }
 
-function galaxy(x, y) {
-  const u = x + .5 * y, v = (y - .35 * x) * 1.5;
-  const r = hypot(u, v);
-  const curl = atan2(v, u) - 4.2 * Math.log(r + .12);
-  const arms = (.5 + .5 * cos(2 * curl)) ** 3;
-  return exp(-r * r * 27) + arms * exp(-r * 1.7) * (.6 + cloud(x * 7, y * 7));
+function milkyWay(x, y) {
+  const across = y + .44 * x - .08 * sin(4 * x);
+  const dust = cloud(3 * x + 7, 6 * y + 9);
+  const band = exp(-(across ** 2) / .09);
+  const core = exp(-((x + .12) ** 2 / .29 + across ** 2 / .05));
+  const rift = 1 - .85 * exp(-abs(across + .10 * (dust - .5)) * 28);
+  return (.38 * band + .8 * core) * (.25 + dust * 1.25) * rift;
+}
+
+function sun(x, y) {
+  const r = hypot(x, y), angle = atan2(y, x);
+  const surface = cloud(x * 13 + 2, y * 13 + 7);
+  if (r < .58) return (.50 + .45 * surface) * (1 - .32 * (r / .58) ** 3);
+  const rays = .5 + .5 * sin(16 * angle + 3 * sin(7 * angle));
+  return exp(-((r - .58) * (8 - rays * 4))) * (.16 + .4 * rays * surface);
 }
 
 const fern = [
@@ -182,5 +191,6 @@ module.exports = {
   moon: plate(moon, 44),
   earth: plate(earth, 55),
   comet: plate(comet, 66),
-  galaxy: plate(galaxy, 77),
+  milkyway: plate(milkyWay, 77),
+  sun: plate(sun, 88),
 };

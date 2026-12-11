@@ -1,0 +1,5 @@
+{% if tags and tags.length %}
+<ul class="post-tags" aria-label="Topics">
+  {% for tag in tags %}<li><a href="/blogs/topic/{{ tag | slugify }}/">{{ tag | escape }}</a></li>{% endfor %}
+</ul>
+{% endif %}

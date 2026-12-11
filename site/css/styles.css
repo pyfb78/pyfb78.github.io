@@ -47,7 +47,8 @@ body {
 .sky-moon { --colors: linear-gradient(135deg, #6777d4 25%, #a8caff 38%, #cfb8ff 52%, #8799f2 65%, #6846c2 78%); }
 .sky-saturn { --colors: linear-gradient(152deg, #ab58dc 24%, #f481ad 39%, #ffd181 50%, #ec966c 59%, #bc6ade 72%); }
 .sky-comet { --colors: linear-gradient(45deg, #c897ff 20%, #9dfbee 43%, #52b4f1 56%, #7652fc 78%); }
-.sky-galaxy { --colors: linear-gradient(130deg, #6a77ff 18%, #b45af0 37%, #ff91a8 50%, #ffbc71 58%, #ae6eff 76%); }
+.sky-sun { --colors: linear-gradient(148deg, #fc7043 22%, #ffbd62 44%, #ffec95 52%, #ff9a3e 61%, #ef5763 79%); }
+.sky-milkyway { --colors: linear-gradient(130deg, #6a77ff 18%, #b45af0 37%, #ff91a8 50%, #ffbc71 58%, #ae6eff 76%); }
 .sky pre { margin: 0; width: max-content; line-height: 1; font-family: ui-monospace, "DejaVu Sans Mono", monospace; }
 .stars {
   position: absolute;
@@ -74,20 +75,19 @@ body {
 }
 :root[data-theme="light"] .object { filter: saturate(1.2) brightness(.81); }
 .shell { position: relative; width: min(650px, calc(100% - 3rem)); margin-inline: auto; padding: 1.5rem 0 4rem; }
-nav { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; margin-bottom: 2.2rem; }
-nav a, nav button {
-  padding: .18rem .62rem;
-  border-radius: 2px;
-  background: var(--tab);
-  color: var(--link);
-  border: 0;
-  font: 1rem/1.4 "DM Sans", system-ui, sans-serif;
-  text-decoration: none;
-}
-nav .initials { font-weight: bold; }
-nav a[aria-current], nav a:hover, nav button:hover { background: var(--active); color: var(--active-ink); }
-nav button { cursor: pointer; }
-nav button[hidden] { display: none; }
+.topbar, .topics, .profile-links, .post-tags { display: flex; flex-wrap: wrap; align-items: baseline; }
+.topbar { gap: .25rem clamp(.65rem, 2vw, 1.6rem); margin-bottom: 2.2rem; }
+.topbar a, .topbar button { color: var(--ink); font: 1rem/1.6 "DM Sans", system-ui, sans-serif; }
+.topbar a { padding-block: .15rem; text-decoration: none; }
+.topbar a[aria-current], .topbar a:hover { text-decoration: underline; text-underline-offset: .35em; }
+.topbar button { margin-left: auto; border: 0; background: transparent; cursor: pointer; }
+.profile-links, .topics { gap: .4rem; margin: .9rem 0 1.35rem; }
+.profile-links a, .topics a { padding: .15rem .6rem; border-radius: .18rem; background: var(--tab); font-size: .93rem; text-decoration: none; -webkit-text-stroke: 0; }
+.profile-links a:hover, .topics a:hover, .topics a[aria-current] { background: var(--active); color: var(--active-ink); }
+.post-tags { list-style: none; padding: 0; gap: .25rem .75rem; font-size: .9rem; }
+.citation { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: baseline; }
+.venue, .paper-links { font-size: .92rem; }
+.citation p { margin: .3rem 0; }
 a { color: var(--link); text-underline-offset: .16em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
@@ -117,8 +117,9 @@ p { margin: 0 0 1rem; }
 .reading eqn { display: block; text-align: center; padding: .5em 0; }
 @media (max-width: 700px) {
   .shell { width: calc(100% - 2.5rem); padding-top: 1.15rem; }
-  nav { gap: .32rem; margin-bottom: 1.85rem; }
-  nav a, nav button { font-size: .94rem; }
+  .topbar { gap: .35rem .7rem; margin-bottom: 1.85rem; }
+  .topbar a, .topbar button { font-size: .92rem; }
+  .citation { grid-template-columns: 1fr; gap: .15rem; }
   .object { left: 7vw; top: 19vh; font-size: clamp(4.7px, 1.28vw, 8px); }
   .interior .object { left: 4vw; top: 20vh; font-size: clamp(3px, 1vw, 7px); }
 }

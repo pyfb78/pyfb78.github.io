@@ -15,7 +15,7 @@ Open the local address printed by Eleventy (usually http://localhost:8080). Run 
 
 ## Editing the site
 
-- Edit the Markdown pages in `site/`. Their front matter selects a layout and permalink. The blog index lives at `/writing/`.
+- Edit the Markdown pages in `site/`. Their front matter selects a layout and permalink. The blog index lives at `/blogs/`.
 - Edit the research overview in `site/research.md` and the bibliography in `site/publications.md`.
 - Put project descriptions in `site/projects.md`. The full CV is `assets/Pavan_Yeddanapudi_CV.pdf`. Update `site/cv.md` when replacing the PDF.
 - Site metadata and the navigation are in `site/_data/`. Reusable layouts are in `site/_includes/`, and theme styles are in `site/css/styles.css`.
@@ -23,13 +23,14 @@ Open the local address printed by Eleventy (usually http://localhost:8080). Run 
 
 ## Adding a note
 
-Create a file such as `site/posts/example.md`. Its filename gives it the URL `/posts/example/`, and dated notes appear newest first on the Writing page.
+Create a file such as `site/posts/example.md`. Its filename gives it the URL `/posts/example/`, and dated notes appear newest first on the Blogs page and under each of their topic tags.
 
 ```markdown
 ---
 title: An example note
 date: 2026-06-28
-blurb: A short description for the writing index.
+blurb: A short description for the blog index.
+tags: [Optimization, Scaling laws]
 draft: true
 ---
 

@@ -1,0 +1,26 @@
+---
+pagination:
+  data: aliases
+  size: 1
+  alias: address
+aliases:
+  - from: /writing/
+    to: /blogs/
+    title: Blogs
+  - from: /publications/
+    to: /papers/
+    title: Papers
+permalink: "{{ address.from }}"
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ address.title }} · {{ site.title }}</title>
+  <link rel="canonical" href="{{ site.url }}{{ address.to }}">
+  <meta http-equiv="refresh" content="0;url={{ address.to }}">
+</head>
+<body><a href="{{ address.to }}">Continue to {{ address.title }}</a></body>
+</html>

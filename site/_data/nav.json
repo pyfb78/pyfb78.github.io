@@ -1,8 +1,7 @@
 [
-  {"title": "About", "path": "/contact/", "id": "about"},
-  {"title": "Research", "path": "/research/", "id": "work"},
-  {"title": "Publications", "path": "/publications/"},
-  {"title": "Projects", "path": "/projects/"},
-  {"title": "Writing", "path": "/writing/", "id": "blog"},
-  {"title": "CV", "path": "/cv/"}
+  { "title": "Home", "path": "/" },
+  { "title": "Papers", "path": "/papers/" },
+  { "title": "Blogs", "path": "/blogs/" },
+  { "title": "Thoughts", "path": "/thoughts/" },
+  { "title": "Research", "path": "/research/" }
 ]

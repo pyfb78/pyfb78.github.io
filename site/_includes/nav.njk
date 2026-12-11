@@ -1,7 +1,6 @@
-<nav aria-label="Primary">
-  <a class="initials" href="/" aria-label="{{ site.author }}, home"{% if page.url == "/" %} aria-current="page"{% endif %}>PKY</a>
+<nav class="topbar" aria-label="Primary">
   {% for item in nav %}
-    <a href="{{ item.path }}"{% if page.url == "/" and item.id %} id="{{ item.id }}"{% endif %}{% if item.path == page.url %} aria-current="page"{% elif item.path == navActive %} aria-current="location"{% endif %}>{{ item.title }}</a>
+    <a href="{{ item.path }}"{% if item.path == page.url %} aria-current="page"{% elif item.path == navActive %} aria-current="location"{% endif %}>{{ item.title }}</a>
   {% endfor %}
   <button hidden id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle color theme">◐</button>
 </nav>

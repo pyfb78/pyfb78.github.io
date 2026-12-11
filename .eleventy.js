@@ -30,8 +30,23 @@ module.exports = function (config) {
   config.addFilter("longDate", (date) => new Date(date).toLocaleDateString("en-US", {
     year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
   }));
-  config.addCollection("posts", (collection) => collection
-    .getFilteredByGlob("site/posts/*.md").sort((a, b) => b.date - a.date));
+  const blogPosts = collection => collection.getFilteredByGlob("site/posts/*.md")
+    .sort((a, b) => b.date - a.date);
+  config.addCollection("posts", blogPosts);
+  config.addCollection("blogTopics", collection => {
+    const slugify = config.getFilter("slugify");
+    const topics = new Map();
+    function topic(label) {
+      const slug = slugify(label);
+      if (!topics.has(slug)) topics.set(slug, { label, slug, posts: [] });
+      return topics.get(slug);
+    }
+    for (const label of ["Scaling laws", "Optimization", "Information theory", "Complexity"]) topic(label);
+    for (const post of blogPosts(collection)) {
+      for (const entry of new Set((post.data.tags || []).map(topic))) entry.posts.push(post);
+    }
+    return [...topics.values()];
+  });
   return {
     dir: { input: "site", output: "_site" },
     markdownTemplateEngine: false,

@@ -1,8 +1,6 @@
 ---
-sky: moon
+sky: earth
 layout: writing.njk
-title: Writing
-description: Blog and mathematical notes.
-permalink: /writing/
+title: Blogs
+permalink: /blogs/
 ---
-No public notes yet.
