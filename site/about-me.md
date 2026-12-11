@@ -9,5 +9,3 @@ I’m interested in the science of machine learning, especially what we can pred
 On the optimization side, I’m interested in how the choice of optimizer changes training. Central flows are one way I’d like to study those dynamics over many updates.
 
 I’m also curious about the connection to Kolmogorov complexity. If a pattern has a short description, does that help explain when a model will learn it or how well it will generalize?
-
-[About & contact](/contact/)
