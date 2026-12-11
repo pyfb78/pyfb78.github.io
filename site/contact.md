@@ -9,6 +9,6 @@ I’m an MIT undergraduate studying Artificial Intelligence and Mathematics in C
 
 I also enjoy robotics and implementing ideas directly from papers.
 
-You can reach me at [pky@mit.edu](mailto:pky@mit.edu) or find me on [GitHub](https://github.com/pyfb78).
+You can reach me at <a href="mailto:pky@mit.edu" target="_blank" rel="noopener">pky@mit.edu</a> or find me on <a href="https://github.com/pyfb78" target="_blank" rel="noopener">GitHub</a>.
 
-[Curriculum vitae](/cv/)
+<a href="/cv/" target="_blank" rel="noopener">Curriculum vitae</a>

@@ -4,7 +4,7 @@ layout: page.njk
 title: Curriculum vitae
 permalink: /cv/
 ---
-[Open my CV (PDF, 2 pages) ↗](/assets/Pavan_Yeddanapudi_CV.pdf)
+<a href="/assets/Pavan_Yeddanapudi_CV.pdf" target="_blank" rel="noopener">Open my CV (PDF, 2 pages) ↗</a>
 
 *Updated June 28, 2026.*
 

@@ -25,6 +25,9 @@
 }
 * { box-sizing: border-box; }
 body {
+  --reading-width: min(40.625rem, calc(100% - 2.5rem));
+  --gutter: max(1.25rem, calc((100% - 72rem) / 2));
+  position: relative;
   margin: 0;
   min-height: 100vh;
   background: var(--paper);
@@ -40,6 +43,10 @@ body {
   place-items: center;
   pointer-events: none;
   user-select: none;
+  /* Leave the sky sharp. Increase its intensity beyond the reading measure. */
+  mask-image: linear-gradient(to right,
+    rgb(0 0 0 / 24%) calc(var(--gutter) + var(--reading-width)),
+    black calc(var(--gutter) + var(--reading-width) + 15vw));
   --colors: linear-gradient(135deg, #7278ff 21%, #cc69ff 37%, #ff73a9 49%, #ffae7e 57%, #50ebed 70%, #719aff 85%);
 }
 .sky-blackhole { --colors: linear-gradient(155deg, #8738eb 18%, #e44f9b 38%, #ffa25f 50%, #ffda93 58%, #e45687 74%); }
@@ -59,7 +66,7 @@ body {
 }
 .object {
   position: relative;
-  left: 13vw;
+  left: 19vw;
   top: 13vh;
   font-size: clamp(5px, min(.89vw, 1.08vh), 22px);
   font-weight: bold;
@@ -68,13 +75,13 @@ body {
   background-clip: text;
 }
 .interior .object {
-  left: 17vw;
+  left: 19vw;
   top: 16vh;
   font-size: clamp(4px, min(.74vw, .92vh), 20px);
   opacity: .78;
 }
 :root[data-theme="light"] .object { filter: saturate(1.2) brightness(.81); }
-.shell { position: relative; width: min(650px, calc(100% - 3rem)); margin-inline: auto; padding: 1.5rem 0 4rem; }
+.shell { position: relative; width: var(--reading-width); margin-inline-start: var(--gutter); padding: 1.5rem 0 4rem; }
 .topbar, .topics, .profile-links, .post-tags { display: flex; flex-wrap: wrap; align-items: baseline; }
 .topbar { gap: .25rem clamp(.65rem, 2vw, 1.6rem); margin-bottom: 2.2rem; }
 .topbar a, .topbar button { color: var(--ink); font: 1rem/1.6 "DM Sans", system-ui, sans-serif; }
@@ -82,7 +89,7 @@ body {
 .topbar a[aria-current], .topbar a:hover { text-decoration: underline; text-underline-offset: .35em; }
 .topbar button { margin-left: auto; border: 0; background: transparent; cursor: pointer; }
 .profile-links, .topics { gap: .4rem; margin: .9rem 0 1.35rem; }
-.profile-links a, .topics a { padding: .15rem .6rem; border-radius: .18rem; background: var(--tab); font-size: .93rem; text-decoration: none; -webkit-text-stroke: 0; }
+.profile-links a, .topics a { padding: .15rem .6rem; border-radius: .18rem; background: var(--tab); font-size: .93rem; text-decoration: none; }
 .profile-links a:hover, .topics a:hover, .topics a[aria-current] { background: var(--active); color: var(--active-ink); }
 .post-tags { list-style: none; padding: 0; gap: .25rem .75rem; font-size: .9rem; }
 .citation { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: baseline; }
@@ -93,12 +100,7 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .skip { position: absolute; z-index: 2; top: -5rem; left: 1rem; padding: .35rem .7rem; background: var(--tab); }
 .skip:focus { top: .5rem; }
-/* Draw the contour underneath the letter fill so fine strokes stay intact. */
-main {
-  overflow-wrap: break-word;
-  -webkit-text-stroke: 3px var(--paper);
-  paint-order: stroke fill;
-}
+main { overflow-wrap: break-word; }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
 h1 { font-size: clamp(2.125rem, 4vw, 2.75rem); margin: 0 0 1.4rem; }
 h2 { font-size: 1.5rem; margin: 2rem 0 .5rem; }
@@ -116,17 +118,22 @@ p { margin: 0 0 1rem; }
 .reading pre, .reading eqn, .reading .katex-display { overflow-x: auto; max-width: 100%; }
 .reading eqn { display: block; text-align: center; padding: .5em 0; }
 @media (max-width: 700px) {
-  .shell { width: calc(100% - 2.5rem); padding-top: 1.15rem; }
+  body { --mobile-sky: min(73vw, 23rem); }
+  .shell { padding-block: 1.15rem var(--mobile-sky); }
+  .sky {
+    position: absolute;
+    align-items: end;
+    mask-image: linear-gradient(to top, black 0, black calc(var(--mobile-sky) * .7),
+      rgb(0 0 0 / 24%) var(--mobile-sky));
+  }
   .topbar { gap: .35rem .7rem; margin-bottom: 1.85rem; }
   .topbar a, .topbar button { font-size: .92rem; }
   .citation { grid-template-columns: 1fr; gap: .15rem; }
-  .object { left: 7vw; top: 19vh; font-size: clamp(4.7px, 1.28vw, 8px); }
-  .interior .object { left: 4vw; top: 20vh; font-size: clamp(3px, 1vw, 7px); }
+  .object, .interior .object { left: 3vw; top: auto; bottom: 0; font-size: min(.96vw, 5.5px); }
 }
 @media print {
   .sky, nav, .skip { display: none; }
   body { background: white; color: black; }
   .shell { width: auto; }
-  main { -webkit-text-stroke: 0; }
   a { color: inherit; }
 }
