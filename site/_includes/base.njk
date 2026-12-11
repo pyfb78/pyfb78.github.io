@@ -13,7 +13,8 @@
 </head>
 {% set sceneNames = {blackhole: "Accretion disk", sun: "The Sun", moon: "The Moon", milkyway: "The Milky Way", oumuamua: "ʻOumuamua"} %}
 {% set sceneName = sceneNames[sky] %}
-<body data-sky="{{ sky }}" class="{% if page.url == '/' %}home{% else %}interior{% endif %}">
+{% set section = (navActive or page.url).split('/')[1] %}
+<body data-sky="{{ sky }}" class="{% if page.url == '/' %}home{% else %}interior{% endif %}{% if section in ['blogs', 'thoughts'] %} reading-view{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
   {% include "sky.njk" %}
   {% include "nav.njk" %}

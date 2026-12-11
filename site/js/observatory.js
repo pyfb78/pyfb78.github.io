@@ -44,7 +44,10 @@ function startObservatory() {
     centerX = width * (narrow ? .59 : .69);
     centerY = height * (narrow ? .69 : .51);
     scale = narrow ? min(width * .91, height * .59) : min(width * .57, height * .74);
-    if (scene === 'oumuamua') {
+    if (document.body.classList.contains('reading-view')) {
+      centerX = width / 2;
+      centerY = height / 2;
+    } else if (scene === 'oumuamua') {
       centerX = width * (narrow ? .51 : .70);
       centerY = height * (narrow ? .86 : .51);
       scale = narrow ? min(width * .59, height * .36) : min(width * .34, height * .65);

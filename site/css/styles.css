@@ -183,6 +183,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); display: flex; 
   .monogram { display: none; }
   .topbar { flex: 1; justify-content: space-between; }
 }
+.reading-view main { width: min(100%, 40rem); margin-inline: auto; }
+.reading-view .sky { opacity: .09; }
+.reading-view .sky::after { content: none; }
+.reading-view .object { left: 50%; top: 50%; }
+.reading-view .reading, .reading-view .page-head { background: transparent; }
 @media print {
   .masthead, .scene-controls, .sky, footer { display: none; }
   body { background: white; color: black; }
