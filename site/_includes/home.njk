@@ -1,26 +1,13 @@
 ---
 layout: base.njk
 ---
-<section class="hero" id="home">
-  <div class="intro" id="about">
-    <p class="eyebrow">{{ affiliation }}</p>
-    <h1>Pavan K.<br>Yeddanapudi</h1>
-    <div class="intro-copy">{{ content | safe }}</div>
-    <div class="links"><a href="mailto:{{ site.email }}">{{ site.email }} <span aria-hidden="true">↗</span></a><a href="/cv/">Curriculum vitae <span aria-hidden="true">→</span></a></div>
+<section class="cover" id="home" aria-labelledby="home-title">
+  <picture>
+    <source media="(max-width: 700px) and (orientation: portrait)" srcset="/media/night-sky-small.webp">
+    <img class="sky" src="/media/night-sky.webp" width="2048" height="1367" alt="" fetchpriority="high">
+  </picture>
+  <div class="signature">
+    <h1 id="home-title">{{ site.author }}</h1>
+    {{ content | safe }}
   </div>
-  <figure class="portrait">
-    <img src="/media/pavan.webp" alt="Pavan K. Yeddanapudi" width="722" height="800" fetchpriority="high">
-    <figcaption>{{ location }}</figcaption>
-  </figure>
-</section>
-<section class="split-section" id="work" aria-labelledby="research-heading">
-  <div class="side"><h2 id="research-heading">Research interests</h2><a href="/research/">All research <span aria-hidden="true">→</span></a></div>
-  <div>{% for area in collections.areas %}
-    <a class="index-entry" href="/research/#{{ area.fileSlug }}">
-      <span><small>{{ area.data.organization }}</small><strong>{{ area.data.title }}</strong></span><span class="arrow" aria-hidden="true">↗</span>
-    </a>
-  {% endfor %}</div>
-</section>
-<section id="blog" class="split-section writing-row">
-  <h2>Writing</h2><a href="/writing/">Blog and mathematical notes <span aria-hidden="true">→</span></a>
 </section>

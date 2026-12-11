@@ -11,13 +11,13 @@
   {% if content and 'class="katex"' in content %}<link rel="stylesheet" href="/math/katex.min.css">{% endif %}
   <script src="/js/theme.js"></script>
 </head>
-<body class="shell">
+<body class="{% if page.url == "/" %}home{% else %}interior{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
   {% include "nav.njk" %}
   <main id="main">{{ content | safe }}</main>
-  <footer>
+  {% if page.url != "/" %}<footer>
     <span>{{ site.author }}</span>
     <div><a href="/contact/">Contact</a><a href="{{ site.github }}">GitHub <span aria-hidden="true">↗</span></a></div>
-  </footer>
+  </footer>{% endif %}
 </body>
 </html>

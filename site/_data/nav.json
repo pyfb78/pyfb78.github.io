@@ -1,7 +1,7 @@
 [
-  { "title": "Home", "path": "/" },
-  { "title": "Research", "path": "/research/" },
+  { "title": "About", "path": "/contact/", "id": "about" },
+  { "title": "Research", "path": "/research/", "id": "work" },
   { "title": "Projects", "path": "/projects/" },
-  { "title": "Writing", "path": "/writing/" },
+  { "title": "Writing", "path": "/writing/", "id": "blog" },
   { "title": "CV", "path": "/cv/" }
 ]
