@@ -59,6 +59,13 @@ nav .wordmark { font: 1.42rem/1 var(--serif); letter-spacing: -.045em; padding-b
 .theme[hidden] { display: none; }
 h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.07; }
 .home { background: #101722; }
+.home nav { background: transparent; gap: 4px; }
+.home nav a, .home .theme {
+  background: var(--paper);
+  border-radius: 2rem;
+  padding-block: .5rem;
+}
+.home nav .wordmark { border-radius: .4rem; padding-block: .35rem; }
 .home .masthead { position: absolute; inset: 0 0 auto; }
 .cover {
   isolation: isolate;
@@ -69,17 +76,21 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; line-height
   padding: 8rem var(--gutter) max(var(--gutter), env(safe-area-inset-bottom));
   color: #fffdf6;
 }
-.cover picture, .sky {
+.cover::before {
+  content: "";
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  z-index: -1;
+  background: url("/media/night-sky.webp") center bottom / cover no-repeat;
+  opacity: .7;
+  transition: opacity .2s ease;
 }
-.cover picture { z-index: -1; background: #101722; }
-.sky { display: block; object-fit: cover; object-position: center bottom; opacity: .77; transition: opacity .2s ease; }
-:root[data-theme="dark"] .sky { opacity: .63; }
+:root[data-theme="dark"] .cover::before { opacity: .55; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .sky { opacity: .63; }
+  :root:not([data-theme]) .cover::before { opacity: .55; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .cover::before { background-image: url("/media/night-sky-small.webp"); }
 }
 .signature h1 { font-size: clamp(3.8rem, 7vw, 7.4rem); letter-spacing: -.032em; }
 .signature p { margin: .55rem 0 0; font-size: clamp(.93rem, 1.3vw, 1.12rem); }
@@ -120,5 +131,5 @@ footer a:hover { text-decoration: underline; }
   .cover { padding-bottom: max(2.25rem, env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sky { transition: none; }
+  .cover::before { transition: none; }
 }

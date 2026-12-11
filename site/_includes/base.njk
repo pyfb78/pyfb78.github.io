@@ -7,9 +7,9 @@
   <meta name="description" content="{{ (description or site.description) | escape }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/styles.css">
+  <style>{% include "../css/styles.css" %}</style>
   {% if content and 'class="katex"' in content %}<link rel="stylesheet" href="/math/katex.min.css">{% endif %}
-  <script src="/js/theme.js"></script>
+  <script>{% include "../js/theme.js" %}</script>
 </head>
 <body class="{% if page.url == "/" %}home{% else %}interior{% endif %}">
   <a class="skip" href="#main">Skip to content</a>

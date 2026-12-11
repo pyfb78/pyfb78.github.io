@@ -2,10 +2,6 @@
 layout: base.njk
 ---
 <section class="cover" id="home" aria-labelledby="home-title">
-  <picture>
-    <source media="(max-width: 700px) and (orientation: portrait)" srcset="/media/night-sky-small.webp">
-    <img class="sky" src="/media/night-sky.webp" width="2048" height="1367" alt="" fetchpriority="high">
-  </picture>
   <div class="signature">
     <h1 id="home-title">{{ site.author }}</h1>
     {{ content | safe }}
