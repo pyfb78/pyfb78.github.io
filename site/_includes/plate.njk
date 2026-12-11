@@ -1,0 +1,5 @@
+{% set plate = skies[sky or "moon"] %}
+<div class="plate plate-{{ sky or 'moon' }}">
+  <div class="sky-field" aria-hidden="true"><pre>{{ plate.art | escape }}</pre></div>
+  <div class="plate-caption"><span>FIG. {{ plate.figure }}</span> / {{ plate.label }}</div>
+</div>

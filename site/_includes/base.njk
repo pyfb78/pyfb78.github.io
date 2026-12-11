@@ -7,17 +7,16 @@
   <meta name="description" content="{{ (description or site.description) | escape }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <style>{% include "../css/styles.css" %}</style>
+  <link rel="stylesheet" href="/css/styles.css">
   {% if content and 'class="katex"' in content %}<link rel="stylesheet" href="/math/katex.min.css">{% endif %}
   <script>{% include "../js/theme.js" %}</script>
 </head>
-<body class="{% if page.url == "/" %}home{% else %}interior{% endif %}">
+<body class="{% if page.url == '/' %}home{% else %}interior{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
-  {% include "nav.njk" %}
-  <main id="main">{{ content | safe }}</main>
-  {% if page.url != "/" %}<footer>
-    <span>{{ site.author }}</span>
-    <div><a href="/contact/">Contact</a><a href="{{ site.github }}">GitHub <span aria-hidden="true">↗</span></a></div>
-  </footer>{% endif %}
+  <div class="shell">
+    {% include "nav.njk" %}
+    <main id="main">{{ content | safe }}</main>
+    <footer><span>{{ site.author }}</span><div><a href="mailto:{{ site.email }}">Email ↗</a><a href="{{ site.github }}">GitHub ↗</a></div></footer>
+  </div>
 </body>
 </html>

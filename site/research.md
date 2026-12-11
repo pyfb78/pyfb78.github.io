@@ -1,4 +1,5 @@
 ---
+sky: blackhole
 layout: research.njk
 title: Research
 description: I like problems where a clean mathematical object can guide a practical algorithm.

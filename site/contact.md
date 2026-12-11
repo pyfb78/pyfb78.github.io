@@ -1,4 +1,5 @@
 ---
+sky: earth
 layout: page.njk
 title: About & contact
 permalink: /contact/

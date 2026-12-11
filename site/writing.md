@@ -1,4 +1,5 @@
 ---
+sky: moon
 layout: writing.njk
 title: Writing
 description: Blog and mathematical notes.

@@ -1,9 +1,10 @@
 <header class="masthead">
+  <a class="wordmark" href="/" aria-label="{{ site.author }}, home"><span class="brand-star" aria-hidden="true">✳</span> P. K. Yeddanapudi</a>
   <nav aria-label="Primary">
-    <a class="wordmark" href="/" aria-label="{{ site.author }}, home"{% if page.url == "/" %} aria-current="page"{% endif %}>PKY</a>
+    <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
     {% for item in nav %}
       <a href="{{ item.path }}"{% if page.url == "/" and item.id %} id="{{ item.id }}"{% endif %}{% if item.path == page.url %} aria-current="page"{% elif item.path == navActive %} aria-current="location"{% endif %}>{{ item.title }}</a>
     {% endfor %}
-    <button hidden class="theme" id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode"><span aria-hidden="true">◐</span></button>
+    <button hidden class="theme" id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle color theme">◐</button>
   </nav>
 </header>

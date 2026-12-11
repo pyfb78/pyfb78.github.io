@@ -1,5 +1,6 @@
 ---
+sky: nebula
 layout: home.njk
 title: Home
 ---
-Artificial Intelligence and Mathematics · MIT
+I’m an MIT undergraduate studying artificial intelligence and mathematics.

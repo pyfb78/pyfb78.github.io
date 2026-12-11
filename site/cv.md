@@ -1,4 +1,5 @@
 ---
+sky: comet
 layout: page.njk
 title: Curriculum vitae
 permalink: /cv/
