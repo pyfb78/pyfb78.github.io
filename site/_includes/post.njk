@@ -5,10 +5,12 @@ navActive: /blogs/
 <article class="post">
   <a href="/blogs/">← All blogs</a>
   <header class="page-head">
-  <h1>{{ title | escape }}</h1>
-    <small>{{ page.date | longDate }}{% if draft %} · Draft{% endif %}{% if readingTime %} · {{ readingTime | escape }}{% endif %}{% if updated %} · Updated {{ updated | longDate }}{% endif %}</small>
-    {% include "post-tags.njk" %}
+    {% include "sky.njk" %}
+    <div class="page-label">
+      <h1>{{ title | escape }}</h1>
+      <small>{{ page.date | longDate }}{% if draft %} · Draft{% endif %}{% if readingTime %} · {{ readingTime | escape }}{% endif %}{% if updated %} · Updated {{ updated | longDate }}{% endif %}</small>
+      {% include "post-tags.njk" %}
+    </div>
   </header>
-  {% include "sky.njk" %}
   <div class="reading">{{ content | safe }}</div>
 </article>

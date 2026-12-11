@@ -9,6 +9,7 @@ module.exports = function (config) {
   });
   config.setLibrary("md", markdown);
   config.addPassthroughCopy({
+    "node_modules/@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2": "fonts/dm-sans-bold.woff2",
     "site/css": "css",
     "site/js": "js",
     "site/media": "media",

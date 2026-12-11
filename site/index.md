@@ -2,8 +2,8 @@
 sky: blackhole
 layout: page.njk
 title: Pavan K. Yeddanapudi
+description: I’m an MIT undergraduate studying artificial intelligence and mathematics.
 ---
-I’m an MIT undergraduate studying artificial intelligence and mathematics.
 
 <div class="profile-links">
 <a target="_blank" rel="noopener" href="https://x.com/pyfb78">X <span aria-hidden="true">↗</span></a>

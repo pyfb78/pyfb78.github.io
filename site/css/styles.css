@@ -3,7 +3,17 @@
   src: url("/fonts/dm-sans.woff2") format("woff2");
   font-display: swap;
 }
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 :root {
+  --title-size: clamp(2rem, 1.65rem + 1.4vw, 2.75rem);
+  --section-size: 1.4375rem;
+  --body-size: 1.0625rem;
+  --small-size: .9375rem;
   color-scheme: dark;
   --paper: #090919;
   --ink: #f5f1fc;
@@ -25,18 +35,17 @@
 }
 * { box-sizing: border-box; }
 body {
-  --reading-width: min(39rem, 43vw);
-  --gutter: clamp(1.25rem, 5vw, 6rem);
   position: relative;
   margin: 0;
   min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
-  font: 1.125rem/1.65 "DM Sans", system-ui, sans-serif;
+  font: var(--body-size)/1.65 "DM Sans", system-ui, sans-serif;
 }
 .sky {
-  position: fixed;
-  inset: 0 0 0 calc(var(--gutter) + var(--reading-width) + 2vw);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   container-type: size;
   overflow: hidden;
   display: grid;
@@ -63,7 +72,7 @@ body {
 }
 .object {
   /* Fit the 216-column drawing to its own region in either orientation. */
-  font-size: min(.77cqw, 1.2cqh);
+  font-size: min(.78cqw, 1.7cqh);
   font-weight: bold;
   color: transparent;
   background: var(--colors);
@@ -72,19 +81,39 @@ body {
   text-shadow: 0 0 .22em rgb(255 208 179 / 30%);
 }
 :root[data-theme="light"] .object { filter: saturate(1.25) brightness(.72); text-shadow: none; }
-.shell { position: relative; width: var(--reading-width); margin-inline-start: var(--gutter); padding: 1.5rem 0 4rem; }
+.shell { width: min(48rem, calc(100% - 2.5rem)); margin-inline: auto; padding-block: 1.25rem 4rem; }
+.reading, .topbar { width: min(100%, 40rem); margin-inline: auto; }
+.page-head {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(13.5rem, 35vw, 20rem);
+  padding: 2rem 1rem;
+  margin-block: .75rem 1.5rem;
+  text-align: center;
+}
+/* Paint a narrow, feathered clearance around each letter over the star field. */
+.page-label {
+  -webkit-text-stroke: 2px var(--paper);
+  paint-order: stroke fill;
+  text-shadow: 0 0 2px var(--paper), 0 0 4px var(--paper), 0 0 6px var(--paper);
+}
+.page-label p { max-width: 42ch; margin: .65rem auto 0; font-weight: 700; }
+.page-label small { display: block; margin-top: .6rem; }
+.page-label .post-tags, .home .profile-links { justify-content: center; }
 .topbar, .topics, .profile-links, .post-tags { display: flex; flex-wrap: wrap; align-items: baseline; }
-.topbar { gap: .25rem clamp(.65rem, 2vw, 1.6rem); margin-bottom: 2.2rem; }
-.topbar a, .topbar button { color: var(--ink); font: 1rem/1.6 "DM Sans", system-ui, sans-serif; }
+.topbar { gap: .25rem clamp(.65rem, 2vw, 1.6rem); margin-bottom: 0; }
+.topbar a, .topbar button { color: var(--ink); font: var(--small-size)/1.6 "DM Sans", system-ui, sans-serif; }
 .topbar a { padding-block: .15rem; text-decoration: none; }
 .topbar a[aria-current], .topbar a:hover { text-decoration: underline; text-underline-offset: .35em; }
 .topbar button { margin-left: auto; border: 0; background: transparent; cursor: pointer; }
 .profile-links, .topics { gap: .4rem; margin: .9rem 0 1.35rem; }
-.profile-links a, .topics a { padding: .15rem .6rem; border-radius: .18rem; background: var(--tab); font-size: .93rem; text-decoration: none; }
+.profile-links a, .topics a { padding: .15rem .6rem; border-radius: .18rem; background: var(--tab); font-size: var(--small-size); text-decoration: none; }
 .profile-links a:hover, .topics a:hover, .topics a[aria-current] { background: var(--active); color: var(--active-ink); }
-.post-tags { list-style: none; padding: 0; gap: .25rem .75rem; font-size: .9rem; }
+.post-tags { list-style: none; padding: 0; gap: .25rem .75rem; font-size: var(--small-size); }
 .citation { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: baseline; }
-.venue, .paper-links { font-size: .92rem; }
+.venue, .paper-links { font-size: var(--small-size); }
 .citation p { margin: .3rem 0; }
 a { color: var(--link); text-underline-offset: .16em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -93,38 +122,29 @@ a:hover { text-decoration-thickness: 2px; }
 .skip:focus { top: .5rem; }
 main { overflow-wrap: break-word; }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
-h1 { font-size: clamp(2.125rem, 4vw, 2.75rem); margin: 0 0 1.4rem; }
-h2 { font-size: 1.5rem; margin: 2rem 0 .5rem; }
-h3 { font-size: 1.25rem; }
+h1 { font-size: var(--title-size); margin: 0; }
+h2 { font-size: var(--section-size); margin: 2rem 0 .5rem; }
+h3 { font-size: var(--body-size); }
 p { margin: 0 0 1rem; }
-.page-head > p, .post small, .record small { font-size: 1rem; }
-.page-head > p { margin-bottom: 1.75rem; }
+.post small, .record small { font-size: var(--small-size); }
 .reading { display: flow-root; }
 .reading > :first-child { margin-top: 0; }
 .reading > :last-child { margin-bottom: 0; }
 .reading img { max-width: 100%; height: auto; }
 .portrait { width: 27%; float: right; margin: .2rem 0 1rem 1.3rem; }
-.post > a { display: inline-block; margin-bottom: 1rem; }
-.post .page-head { margin-bottom: 1.5rem; }
+.post > a { display: block; max-width: 40rem; margin: 1rem auto 0; font-size: var(--small-size); }
 .reading pre, .reading eqn, .reading .katex-display { overflow-x: auto; max-width: 100%; }
 .reading eqn { display: block; text-align: center; padding: .5em 0; }
-@media (max-width: 56rem) {
-  body { --gutter: clamp(1.25rem, 4vw, 2rem); }
-  .shell { width: min(39rem, calc(100% - 2 * var(--gutter))); margin-inline: auto; padding-top: 1.15rem; }
-  .sky {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: clamp(12rem, 58vw, 21rem);
-    margin-block: .5rem 1.25rem;
-  }
-  .topbar { gap: .35rem .7rem; margin-bottom: 1.85rem; }
-  .topbar a, .topbar button { font-size: .92rem; }
+@media (max-width: 36rem) {
+  .shell { padding-top: 1rem; }
+  .topbar { gap: .35rem .8rem; }
   .citation { grid-template-columns: 1fr; gap: .15rem; }
 }
 @media print {
   .sky, nav, .skip { display: none; }
   body { background: white; color: black; }
   .shell { width: auto; }
+  .page-head { min-height: auto; text-align: start; display: block; padding: 0; }
+  .page-label { -webkit-text-stroke: 0; text-shadow: none; }
   a { color: inherit; }
 }
