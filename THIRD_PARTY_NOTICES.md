@@ -1,3 +1,5 @@
 # Third-party notice
 
-The project layout and several interaction patterns are adapted from the public `giyushino/giyushino.github.io` repository, whose `package.json` identifies the project as MIT licensed. Personal content, planet mapping, palettes, and planet ASCII scenes in this redesign are specific to Pavan K. Yeddanapudi and do not copy Allan Zhang's blog posts or research text.
+The project layout and several interaction patterns are adapted from the public `giyushino/giyushino.github.io` repository, whose `package.json` identifies the project as MIT licensed.
+
+Instrument Serif and DM Sans are distributed under the SIL Open Font License. Their license files are included with the generated fonts. The generated math styles and fonts include the KaTeX license.

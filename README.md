@@ -1,32 +1,47 @@
-# Pavan K. Yeddanapudi — planetary portfolio
+# Pavan K. Yeddanapudi
 
-This version follows the Eleventy/Nunjucks structure and interaction model of Allan Zhang's public portfolio repository rather than the previous single-file layout.
+An academic website built with Eleventy, Markdown, and Nunjucks. Fonts, the portrait, the CV, and equation styling are served locally.
 
-## Structure
+## Local development
 
-- `site/_includes/` — shared base, navigation, and post layouts
-- `site/_data/` — site, navigation, and research data
-- `site/js/` — planet ASCII renderer, cursor ripple, theme switch, per-planet color picker, optional ASCII brush, and KaTeX initialization
-- `site/posts/` — Markdown writing collection
-- `.eleventy.js` — collections, draft handling, filters, and passthrough assets
-- `.github/workflows/deploy-pages.yml` — GitHub Pages build/deploy
+Use Node.js 22 or newer.
 
-## Planet map
-
-- Home — Jupiter
-- Research — Saturn
-- Writing/posts — Luna
-- Contact/about — Earth
-
-## Local preview
-
-```bash
-npm install
-npm run serve
+```sh
+npm ci
+npm start
 ```
 
-The build copies the repository's existing `assets/` directory, so the current portrait and CV remain in use.
+Open the local address printed by Eleventy (usually http://localhost:8080). Run `npm run build` to generate the production site in `_site/`. The build clears the generated directory first, so removed pages and drafts from a previous preview stay out of production.
 
-## Writing
+## Editing the site
 
-Add Markdown files to `site/posts/` with `layout: post.njk`. Drafts with `draft: true` remain visible locally and are removed from production builds. Inline and display LaTeX render through KaTeX.
+- Edit the Markdown pages in `site/`. Their front matter selects a layout and permalink. The blog index lives at `/writing/`.
+- Edit research entries in `site/areas/`. Each entry’s title, organization, and order appear on the home page. The Research page includes the full Markdown text. The filename supplies its link fragment.
+- Put project descriptions in `site/projects.md`. The full CV is `assets/Pavan_Yeddanapudi_CV.pdf`. Update `site/cv.md` when replacing the PDF.
+- Site metadata and the navigation are in `site/_data/`. Reusable layouts are in `site/_includes/`, and theme styles are in `site/css/styles.css`.
+- The original assets remain in `assets/`. The home page serves a smaller WebP copy of the portrait from `site/media/`.
+
+## Adding a note
+
+Create a file such as `site/posts/example.md`. Its filename gives it the URL `/posts/example/`, and dated notes appear newest first on the Writing page.
+
+```markdown
+---
+title: An example note
+date: 2026-06-28
+blurb: A short description for the writing index.
+draft: true
+---
+
+For a scalar $x$, consider the identity
+
+$$
+(x+1)^2 = x^2 + 2x + 1.
+$$
+```
+
+Drafts are visible in the local dev server. Remove `draft: true` to publish. KaTeX renders math during the build. Both dollar and backslash delimiters are supported, and fenced code stays literal.
+
+## GitHub Pages
+
+The Pages workflow runs on pushes to `main`. After review, select **GitHub Actions** under **Settings → Pages → Build and deployment** and merge the approved design into `main`. The workflow installs from the lockfile, builds, and deploys the contents of `_site/`. Review branches can be previewed locally.

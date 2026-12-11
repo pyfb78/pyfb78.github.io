@@ -1,14 +1,23 @@
 {
-  "name": "pky-planetary-portfolio",
+  "name": "pky-academic-site",
   "version": "2.0.0",
   "private": true,
-  "description": "Pavan K. Yeddanapudi's Eleventy portfolio with per-page planetary ASCII scenes.",
+  "description": "Pavan K. Yeddanapudi\u2019s academic website.",
   "scripts": {
     "build": "eleventy",
     "serve": "eleventy --serve",
-    "start": "npm run serve"
+    "start": "npm run serve",
+    "prebuild": "node -e \"require('node:fs').rmSync('_site', { recursive: true, force: true })\""
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.0.0"
+    "@11ty/eleventy": "^3.1.8",
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "katex": "^0.19.1",
+    "markdown-it": "^15.0.3",
+    "markdown-it-texmath": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

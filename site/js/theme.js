@@ -1,12 +1,24 @@
-// Runs synchronously in <head> to avoid a flash of the wrong theme or accent.
 (() => {
   const root = document.documentElement;
-  const planet = root.dataset.planet || 'jupiter';
-  const mode = localStorage.getItem('theme') || 'dark';
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const light = mode === 'light' || (mode === 'auto' && !systemDark);
-  if (light) root.setAttribute('data-theme', 'light');
-  const key = `hue-${planet}-${light ? 'light' : 'dark'}`;
-  const saved = localStorage.getItem(key);
-  if (saved) root.style.setProperty('--accent', saved);
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  function apply(theme) {
+    root.dataset.theme = theme;
+    document.querySelector("#theme")?.setAttribute("aria-pressed", String(theme === "dark"));
+  }
+  let preferred;
+  try { preferred = localStorage.getItem("theme"); } catch {}
+  const usesSystem = () => preferred !== "light" && preferred !== "dark";
+  const sync = () => apply(usesSystem() ? (system.matches ? "dark" : "light") : preferred);
+  sync();
+  system.addEventListener("change", sync);
+  document.addEventListener("DOMContentLoaded", () => {
+    const button = document.querySelector("#theme");
+    button.hidden = false;
+    sync();
+    button.addEventListener("click", () => {
+      preferred = root.dataset.theme === "dark" ? "light" : "dark";
+      apply(preferred);
+      try { localStorage.setItem("theme", preferred); } catch {}
+    });
+  });
 })();

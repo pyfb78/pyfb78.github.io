@@ -1,0 +1,8 @@
+---
+layout: base.njk
+---
+<header class="page-head" id="{{ page.fileSlug }}">
+  <h1>{{ title }}</h1>
+  {% if description %}<p>{{ description }}</p>{% endif %}
+</header>
+<div class="reading">{{ content | safe }}</div>
