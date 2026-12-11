@@ -30,7 +30,7 @@ module.exports = function (config) {
   config.addFilter("longDate", (date) => new Date(date).toLocaleDateString("en-US", {
     year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
   }));
-  function addWritingCollections(folder, postsName, topicsName) {
+  function addWritingCollections(folder, postsName, topicsName, defaultTopics) {
     const posts = collection => collection.getFilteredByGlob(`site/${folder}/*.md`)
       .sort((a, b) => b.date - a.date);
     config.addCollection(postsName, posts);
@@ -42,15 +42,17 @@ module.exports = function (config) {
         if (!topics.has(slug)) topics.set(slug, { label, slug, posts: [] });
         return topics.get(slug);
       }
-      for (const label of ["Scaling laws", "Optimization", "Information theory", "Complexity"]) topic(label);
+      for (const label of defaultTopics) topic(label);
       for (const post of posts(collection)) {
         for (const entry of new Set((post.data.tags || []).map(topic))) entry.posts.push(post);
       }
       return [...topics.values()];
     });
   }
-  addWritingCollections("posts", "posts", "blogTopics");
-  addWritingCollections("thoughts", "thoughts", "thoughtTopics");
+  addWritingCollections("posts", "posts", "blogTopics", [
+    "Scaling laws", "Optimization", "Information theory", "Complexity",
+  ]);
+  addWritingCollections("thoughts", "thoughts", "thoughtTopics", ["Philosophy", "Politics"]);
   return {
     dir: { input: "site", output: "_site" },
     markdownTemplateEngine: false,
