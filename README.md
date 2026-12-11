@@ -19,7 +19,7 @@ Open the local address printed by Eleventy (usually http://localhost:8080). Run 
 - Edit the homepage’s About me section in `site/index.md` and the bibliography in `site/publications.md`.
 - Put project descriptions in `site/projects.md`. The full CV is `assets/Pavan_Yeddanapudi_CV.pdf`. Update `site/cv.md` when replacing the PDF.
 - Site metadata and the navigation are in `site/_data/`. Reusable layouts are in `site/_includes/`, and theme styles are in `site/css/styles.css`.
-- The original assets remain in `assets/`. Each page selects its ASCII illustration through the `sky` front matter field. The illustrations are generated at build time from `lib/sky.js` as full-viewport, colored character grids in landscape and portrait formats. The About page uses the optimized portrait in `site/media/`.
+- The original assets remain in `assets/`. Each page selects its ASCII illustration through the `sky` front matter field. The illustrations are generated at build time in `site/_data/skies.js`. The About page uses the optimized portrait in `site/media/`.
 
 ## Adding a note
 

@@ -1,4 +1,4 @@
-<picture class="sky" aria-hidden="true">
-  <source media="(orientation: portrait)" srcset="/skies/{{ sky or 'moon' }}-portrait.svg">
-  <img src="/skies/{{ sky or 'moon' }}-landscape.svg" alt="">
-</picture>
+<div class="sky sky-{{ sky or 'moon' }}" aria-hidden="true">
+  <pre class="stars">{{ skies.stars }}</pre>
+  <pre class="object">{{ skies[sky or 'moon'] | escape }}</pre>
+</div>

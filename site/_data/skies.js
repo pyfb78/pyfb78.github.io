@@ -1,3 +1,6 @@
+// Sample each sky onto a monospace grid at build time for a static, full-page background.
+const width = 216;
+const height = 83;
 const glyphs = "  ..,:;!i+=vxouzCO0Q@";
 const { abs, sin, cos, exp, sqrt, hypot, atan2 } = Math;
 
@@ -142,50 +145,52 @@ const fern = [
   '    /'
 ];
 
-// Keep one silhouette and a small continuous color gradient per scene.
-const scenes = {
-  blackhole: [blackHole, "#9b5dde", "#f15a91", "#ffc580"],
-  sun: [sun, "#ed6048", "#ffad42", "#ffdb83"],
-  earth: [earth, "#64bd98", "#4c8dd6", "#78cecf"],
-  moon: [moon, "#8198d6", "#bbc8eb", "#9389c8"],
-  saturn: [saturn, "#bf81b6", "#ffcb88", "#d38aa2"],
-  comet: [comet, "#ba91ea", "#7bdccd", "#678ed5"],
-  nebula: [nebula, "#826bd7", "#da73b5", "#7ec9d5"],
-  milkyway: [milkyWay, "#807ac9", "#dda2bc", "#bb89cc"],
-};
-
-function renderSky(name, format) {
-  const portrait = format === "portrait";
-  const cols = portrait ? 180 : 440, rows = portrait ? 214 : 180;
-  const w = cols * 5, h = rows * 8;
-  const scale = portrait ? w * .55 : h * .54;
-  const [sample, low, mid, high] = scenes[name];
-  const seed = Object.keys(scenes).indexOf(name) * 11;
-  const output = [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" font-family="monospace">`,
-    `<defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="${w*.38}" y1="${h*.25}" x2="${w*.63}" y2="${h*.76}"><stop stop-color="${low}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${high}"/></linearGradient></defs>`,
-  ];
-  for (let row = 0; row < rows; row++) {
-    const object = [], stars = [];
-    for (let col = 0; col < cols; col++) {
-      const x = (col * 5 - w * .5) / scale, y = (row * 8 - h * .60) / scale;
-      const light = sample(x, y);
+function plate(sample, seed) {
+  const grid = Array.from({ length: height }, (_, row) =>
+    Array.from({ length: width }, (_, col) => {
+      const x = (col - width / 2) / 68, y = (row - height / 2) / 41;
       const grain = hash(col + seed, row);
-      const density = Math.min(1, light * (.88 + .24 * grain));
-      const ch = glyphs[Math.min(glyphs.length - 1, Math.floor(density * glyphs.length))];
-      const leaf = name === "earth" && fern[row - rows + 24]?.[col - 10];
-      if (leaf && leaf !== " ") object.push([col, leaf]);
-      else if (light > .085 && ch !== " ") object.push([col, ch]);
-      else if (grain > .995) stars.push([col, grain > .9998 ? "+" : grain > .9995 ? "*" : "."]);
-    }
-    for (const [cells, fill, size] of [[object, "url(#ink)", 8.3], [stars, "#8493bf", 13]]) {
-      if (!cells.length) continue;
-      const positions = cells.map(([col]) => col * 5).join(" ");
-      const line = cells.map(([, ch]) => ch).join("");
-      output.push(`<text font-size="${size}" y="${row * 8 + 7}" x="${positions}" fill="${fill}">${line}</text>`);
-    }
+      const light = sample(x, y);
+      if (light > .085)
+        return glyphs[Math.min(glyphs.length - 1, Math.floor(light * (.82 + grain * .35) * glyphs.length))];
+      return ' ';
+    }));
+  function stamp(lines, left, top) {
+    lines.forEach((line, r) => [...line].forEach((ch, c) => {
+      if (ch !== ' ' && grid[top + r] && left + c < width) grid[top + r][left + c] = ch;
+    }));
   }
-  output.push("</svg>");
-  return output.join("\n");
+  for (const [x,y] of [[36,20],[166,13],[184,56],[50,66]]) {
+    stamp(['  |','--+--','  |'], x + seed % 8, y + seed % 4);
+  }
+  if (sample === nebula) {
+    stamp(['   |', '   |', '--+@+--', '   |', '   |'], 92, 38);
+    stamp(['  |', '-+*+-', '  |'], 118, 27);
+  }
+  if (sample === earth) {
+    stamp(fern, 32, 51);
+    stamp(fern.map(line => line.padEnd(24).split('').reverse().join('').replaceAll('/', '\\').replaceAll(')', '(')), 12, 55);
+  }
+  return grid.map(row => row.join('').trimEnd()).join('\n');
 }
-module.exports = { renderSky, scenes };
+
+const stars = Array.from({ length: 110 }, (_, row) =>
+  Array.from({ length: 240 }, (_, col) => {
+    const light = hash(col, row);
+    if (light > .9988) return '+';
+    if (light > .9965) return '*';
+    return light > .975 ? '.' : ' ';
+  }).join('')
+).join('\n');
+
+module.exports = {
+  stars,
+  nebula: plate(nebula, 11),
+  blackhole: plate(blackHole, 22),
+  saturn: plate(saturn, 33),
+  moon: plate(moon, 44),
+  earth: plate(earth, 55),
+  comet: plate(comet, 66),
+  milkyway: plate(milkyWay, 77),
+  sun: plate(sun, 88),
+};
