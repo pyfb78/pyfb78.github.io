@@ -1,6 +1,6 @@
 ---
 title: Information-Theoretic Probing of MNIST Grokking
-date: 2026-12-11
+date: 2025-12-09
 tags: [Information theory, Optimization]
 blurb: &summary When a network groks, what changes inside its layers? We track how many bits it takes to encode training and validation labels on MNIST and modular arithmetic.
 description: *summary
