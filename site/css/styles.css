@@ -43,62 +43,30 @@ body {
   font: var(--body-size)/1.65 "DM Sans", system-ui, sans-serif;
 }
 .sky {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: -1;
-  container-type: size;
-  overflow: hidden;
-  display: grid;
-  grid-template: 100% / 100%;
-  place-items: center;
   pointer-events: none;
   user-select: none;
-  --colors: linear-gradient(135deg, #7278ff 21%, #cc69ff 37%, #ff73a9 49%, #ffae7e 57%, #50ebed 70%, #719aff 85%);
 }
-.sky-blackhole { --colors: linear-gradient(155deg, #8738eb 18%, #e44f9b 38%, #ffa25f 50%, #ffda93 58%, #e45687 74%); }
-.sky-earth { --colors: linear-gradient(125deg, #77ee98 18%, #63c89c 32%, #4186ee 46%, #88debe 58%, #268ee2 68%, #746be6 84%); }
-.sky-moon { --colors: linear-gradient(135deg, #6777d4 25%, #a8caff 38%, #cfb8ff 52%, #8799f2 65%, #6846c2 78%); }
-.sky-saturn { --colors: linear-gradient(152deg, #ab58dc 24%, #f481ad 39%, #ffd181 50%, #ec966c 59%, #bc6ade 72%); }
-.sky-comet { --colors: linear-gradient(45deg, #c897ff 20%, #9dfbee 43%, #52b4f1 56%, #7652fc 78%); }
-.sky-sun { --colors: linear-gradient(148deg, #fc7043 22%, #ffbd62 44%, #ffec95 52%, #ff9a3e 61%, #ef5763 79%); }
-.sky-milkyway { --colors: linear-gradient(130deg, #6a77ff 18%, #b45af0 37%, #ff91a8 50%, #ffbc71 58%, #ae6eff 76%); }
-.sky pre { margin: 0; width: max-content; line-height: 1; font-family: ui-monospace, "DejaVu Sans Mono", monospace; }
-.stars {
-  position: absolute;
-  top: 0;
-  left: 0;
-  font-size: max(.71cqw, .94cqh);
-  color: var(--stars);
-}
-.object {
-  /* Fit the 216-column drawing to its own region in either orientation. */
-  font-size: min(.78cqw, 1.7cqh);
-  font-weight: bold;
-  color: transparent;
-  background: var(--colors);
-  background-clip: text;
-  filter: brightness(1.25) saturate(1.15);
-  text-shadow: 0 0 .22em rgb(255 208 179 / 30%);
-}
-:root[data-theme="light"] .object { filter: saturate(1.25) brightness(.72); text-shadow: none; }
-.shell { width: min(48rem, calc(100% - 2.5rem)); margin-inline: auto; padding-block: 1.25rem 4rem; }
+.sky img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shell { position: relative; width: min(48rem, calc(100% - 2.5rem)); margin-inline: auto; padding-block: 1.25rem 4rem; }
 .reading, .topbar { width: min(100%, 40rem); margin-inline: auto; }
 .page-head {
   position: relative;
-  isolation: isolate;
   display: grid;
   place-items: center;
-  min-height: clamp(13.5rem, 35vw, 20rem);
+  min-height: clamp(10rem, 20vw, 15rem);
   padding: 2rem 1rem;
   margin-block: .75rem 1.5rem;
   text-align: center;
 }
 /* Paint a narrow, feathered clearance around each letter over the star field. */
-.page-label {
-  -webkit-text-stroke: 2px var(--paper);
+.shell, .topbar button {
+  -webkit-text-stroke: 2.5px var(--paper);
   paint-order: stroke fill;
-  text-shadow: 0 0 2px var(--paper), 0 0 4px var(--paper), 0 0 6px var(--paper);
+  text-shadow: 0 0 2px var(--paper), 0 0 3px var(--paper), 0 0 4px var(--paper);
 }
+.profile-links a, .topics a, .katex, code { -webkit-text-stroke: 0; text-shadow: none; }
 .page-label p { max-width: 42ch; margin: .65rem auto 0; font-weight: 700; }
 .page-label small { display: block; margin-top: .6rem; }
 .page-label .post-tags, .home .profile-links { justify-content: center; }
@@ -145,6 +113,6 @@ p { margin: 0 0 1rem; }
   body { background: white; color: black; }
   .shell { width: auto; }
   .page-head { min-height: auto; text-align: start; display: block; padding: 0; }
-  .page-label { -webkit-text-stroke: 0; text-shadow: none; }
+  .shell { -webkit-text-stroke: 0; text-shadow: none; }
   a { color: inherit; }
 }

@@ -5,7 +5,6 @@ navActive: /blogs/
 <article class="post">
   <a href="/blogs/">← All blogs</a>
   <header class="page-head">
-    {% include "sky.njk" %}
     <div class="page-label">
       <h1>{{ title | escape }}</h1>
       <small>{{ page.date | longDate }}{% if draft %} · Draft{% endif %}{% if readingTime %} · {{ readingTime | escape }}{% endif %}{% if updated %} · Updated {{ updated | longDate }}{% endif %}</small>
