@@ -1,6 +1,9 @@
 <header class="masthead">
   <div class="mast-inner">
-    <a class="monogram" href="/" aria-label="Pavan K. Yeddanapudi, home"><span class="mark" aria-hidden="true">✳</span> PKY</a>
+    <a class="monogram" href="/" aria-label="pyfb78, home">
+      <img class="mark" src="/favicon.svg" width="26" height="26" alt="">
+      pyfb78
+    </a>
     <nav class="topbar" aria-label="Primary">
       {% for item in nav %}
       <a href="{{ item.path }}"{% if page.url == item.path %} aria-current="page"{% elif navActive == item.path %} aria-current="location"{% endif %}>{{ item.title }}</a>
