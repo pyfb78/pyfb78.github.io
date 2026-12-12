@@ -31,7 +31,7 @@
   --accent: #9a431e;
   --line: #cec7bc;
   --tab: #eae4dc;
-  --stars: #92849c;
+  --stars: #afa8a1;
 }
 * { box-sizing: border-box; }
 body { isolation: isolate; margin: 0; background: var(--paper); color: var(--ink); font: 1.075rem/1.62 "DM Sans", system-ui, sans-serif; }
@@ -149,7 +149,15 @@ footer { border-top: 1px solid var(--line); color: var(--faint); display: flex; 
   filter: brightness(1.25) saturate(1.15);
   text-shadow: 0 0 .22em rgb(255 208 179 / 30%);
 }
-:root[data-theme="light"] .object { filter: saturate(1.25) brightness(.72); text-shadow: none; }
+:root[data-theme="light"] .sky-blackhole { --colors: linear-gradient(155deg, #422c51, #842b4a 36%, #bd510f 58%, #5e304f); }
+:root[data-theme="light"] .sky-sun { --colors: linear-gradient(145deg, #913021, #ce6409 48%, #a43718); }
+:root[data-theme="light"] .sky-moon { --colors: linear-gradient(135deg, #5e839b, #365873 50%, #182d45); }
+:root[data-theme="light"] .sky-milkyway { --colors: linear-gradient(130deg, #353e72, #603386 45%, #953d60 62%, #46417f); }
+:root[data-theme="light"] .sky-oumuamua { --colors: linear-gradient(155deg, #47292c, #9e593a 45%, #61332f); }
+:root[data-theme="light"] .sky-earth { --colors: linear-gradient(125deg, #16654d, #225686 45%, #276966 75%); }
+:root[data-theme="light"] .sky-saturn { --colors: linear-gradient(152deg, #583f75, #9a4b38 48%, #76511d 62%, #694267); }
+:root[data-theme="light"] .sky-comet { --colors: linear-gradient(45deg, #56377f, #16716e 45%, #294c8d); }
+:root[data-theme="light"] .object { filter: none; text-shadow: none; }
 
 @media (max-width: 48rem) {
   .mast-inner { min-height: 3.5rem; gap: .8rem; }

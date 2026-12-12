@@ -9,20 +9,22 @@ function startObservatory() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const glyphs = '.,:;-~=+*oOX%@#';
   const amber = ['#80626b','#b57370','#e68a68','#ffa36e','#ffbd7b','#ffd394','#ffe6be','#fff5da'];
-  const umber = ['#ad9387','#a77567','#a15d4b','#a14a32','#9a4129','#81341e','#652819','#49221c'];
   const scene = document.body.dataset.sky;
   const palettes = {
-    blackhole: [amber, umber],
-    oumuamua: [['#735452','#92655a','#b67a64','#cc9071','#dfaa83','#edc299','#f1d4b3','#fce7cd'], umber],
-    sun: [['#ab543e','#d65839','#f17b39','#ff9c42','#ffb85b','#ffd272','#ffea9f','#fff3cc'], umber],
+    blackhole: [amber, ['#805574','#713d69','#702b59','#832546','#a03628','#bc4a13','#ce6410','#d47e10']],
+    oumuamua: [['#735452','#92655a','#b67a64','#cc9071','#dfaa83','#edc299','#f1d4b3','#fce7cd'],
+      ['#332225','#47292c','#5b3130','#713b32','#884934','#9e593a','#ad6942','#be7c4c']],
+    sun: [['#ab543e','#d65839','#f17b39','#ff9c42','#ffb85b','#ffd272','#ffea9f','#fff3cc'],
+      ['#903331','#9b3024','#a83718','#b7430c','#c55406','#d26a05','#db8308','#dd9a12']],
     moon: [['#657592','#828ba7','#a6b2ce','#bccbe6','#cbd6e6','#dee7f1','#e6eff8','#f6f8ff'],
-      ['#9fabb9','#8790a3','#717b90','#606c83','#4c5972','#43506a','#344158','#273348']],
+      ['#182d45','#233d59','#304e6a','#40607c','#52738d','#63849c','#7595ab','#89a6b8']],
     milkyway: [['#706497','#8276ab','#9d8dd3','#ada2ed','#d6b2d6','#e8c0c6','#f5d4ae','#fff0d9'],
-      ['#a39baf','#9187a7','#796796','#6b5b91','#7a5877','#855957','#825143','#613f3b']],
+      ['#585478','#48477c','#46417f','#503886','#603386','#793578','#90365f','#9b3f50']],
   };
   const [dark, light] = palettes[scene];
   const { sin, cos, exp, hypot, abs, atan2, min, max } = Math;
   let width, height, stepX, stepY, scale, centerX, centerY, cells, atlas, tile;
+  let lightTheme, shadedSurface;
   let time = 0, last = 0, frame = 0, visible = true, paused = reduce.matches;
   let wakes = [], previous = null;
   const starMap = [];
@@ -60,10 +62,13 @@ function startObservatory() {
     tile = Math.ceil(stepY * 1.65 * dpr);
     atlas = document.createElement('canvas');
     atlas.width = glyphs.length * tile;
-    atlas.height = dark.length * tile;
+    lightTheme = document.documentElement.dataset.theme === 'light';
+    shadedSurface = lightTheme && (scene === 'moon' || scene === 'oumuamua');
+    atlas.height = (dark.length + (lightTheme ? 1 : 0)) * tile;
     const ink = atlas.getContext('2d');
     ink.font = 'bold ' + stepY * 1.12 * dpr + 'px monospace';
-    const palette = document.documentElement.dataset.theme === 'light' ? light : dark;
+    // Reserve a neutral ink for field stars on light skies.
+    const palette = lightTheme ? [...light, getComputedStyle(canvas).getPropertyValue('--stars').trim()] : dark;
     palette.forEach((color, j) => {
       ink.fillStyle = color;
       [...glyphs].forEach((ch, i) => ink.fillText(ch, i * tile, j * tile + stepY * dpr));
@@ -101,7 +106,7 @@ function startObservatory() {
     const streak = .5 + .5 * cos((disk + ripple) * 74 + orbit * 2 - time * .6);
     const band = exp(-abs(disk - .72) * 2.3) * (.30 + .70 * streak * streak);
     const shadow = radius < .39 && b < .038 - .16 * a * a;
-    if (shadow) return 0;
+    if (shadow) return -1;
     const rim = radius - .415 - .014 * sin(angle * 4 - time * .4);
     const outer = max(0, rim);
     const arc = rim < -.02 ? 0 : exp(-outer * (b < 0 ? 8 : 17))
@@ -175,10 +180,12 @@ function startObservatory() {
     const sample = scene === 'oumuamua' ? oumuamuaAt(time) : emission;
     const displayTile = tile * width / canvas.width;
     context.clearRect(0, 0, width, height);
+    context.fillStyle = '#1b1825';
     for (const star of starMap) {
       const bright = star.grain + .12 * sin(time * .48 + star.x);
       const ch = bright > .97 ? 7 : bright > .83 ? 2 : 0;
-      context.drawImage(atlas, ch * tile, (bright > .92 ? 3 : 0) * tile,
+      const starTone = lightTheme ? light.length : (bright > .92 ? 3 : 0);
+      context.drawImage(atlas, ch * tile, starTone * tile,
         tile, tile, star.x, star.y, displayTile, displayTile);
     }
     for (const cell of cells) {
@@ -192,9 +199,17 @@ function startObservatory() {
         b += pull * (wake.dy + dx * .33);
       }
       const intensity = sample(a, b, cell.grain);
-      if (intensity < .095) continue;
-      const density = min(1, (intensity - .07) * 1.24);
-      const glyph = Math.floor(density * (glyphs.length - 1));
+      if (intensity < 0 && lightTheme) {
+        context.fillRect(Math.floor(cell.x), Math.floor(cell.y), Math.ceil(stepX) + 1, Math.ceil(stepY) + 1);
+        continue;
+      }
+      if (shadedSurface ? intensity <= 0 : intensity < .095) continue;
+      const density = max(0, min(1, (intensity - .07) * 1.24));
+      // On pale paper, denser ink belongs on the unlit face of a solid body.
+      let coverage = density;
+      if (shadedSurface) coverage = 1 - .63 * density;
+      else if (lightTheme) coverage = Math.sqrt(density);
+      const glyph = Math.floor(coverage * (glyphs.length - 1));
       const tone = min(dark.length - 1, Math.floor(density * dark.length));
       context.drawImage(atlas, glyph * tile, tone * tile, tile, tile, cell.x, cell.y, displayTile, displayTile);
     }
