@@ -1,4 +1,4 @@
-import { oumuamuaAt } from './oumuamua.mjs';
+import { atlasAt } from './atlas.mjs';
 
 const canvas = document.querySelector('#observatory');
 const context = canvas.getContext('2d');
@@ -12,8 +12,8 @@ function startObservatory() {
   const scene = document.body.dataset.sky;
   const palettes = {
     blackhole: [amber, ['#805574','#713d69','#702b59','#832546','#a03628','#bc4a13','#ce6410','#d47e10']],
-    oumuamua: [['#735452','#92655a','#b67a64','#cc9071','#dfaa83','#edc299','#f1d4b3','#fce7cd'],
-      ['#332225','#47292c','#5b3130','#713b32','#884934','#9e593a','#ad6942','#be7c4c']],
+    atlas: [['#466689','#5285a6','#5cacc1','#69ccce','#85e2d1','#a5f1d9','#d3fbe7','#f5fff7'],
+      ['#57728b','#42748b','#297885','#16767a','#08696b','#085b61','#104854','#163745']],
     sun: [['#ab543e','#d65839','#f17b39','#ff9c42','#ffb85b','#ffd272','#ffea9f','#fff3cc'],
       ['#903331','#9b3024','#a83718','#b7430c','#c55406','#d26a05','#db8308','#dd9a12']],
     moon: [['#657592','#828ba7','#a6b2ce','#bccbe6','#cbd6e6','#dee7f1','#e6eff8','#f6f8ff'],
@@ -49,7 +49,7 @@ function startObservatory() {
     if (document.body.classList.contains('reading-view')) {
       centerX = width / 2;
       centerY = height / 2;
-    } else if (scene === 'oumuamua') {
+    } else if (scene === 'atlas') {
       centerX = width * (narrow ? .51 : .70);
       centerY = height * (narrow ? .86 : .51);
       scale = narrow ? min(width * .59, height * .36) : min(width * .34, height * .65);
@@ -63,7 +63,7 @@ function startObservatory() {
     atlas = document.createElement('canvas');
     atlas.width = glyphs.length * tile;
     lightTheme = document.documentElement.dataset.theme === 'light';
-    shadedSurface = lightTheme && (scene === 'moon' || scene === 'oumuamua');
+    shadedSurface = lightTheme && scene === 'moon';
     atlas.height = (dark.length + (lightTheme ? 1 : 0)) * tile;
     const ink = atlas.getContext('2d');
     ink.font = 'bold ' + stepY * 1.12 * dpr + 'px monospace';
@@ -86,7 +86,7 @@ function startObservatory() {
         if (inObject) {
           cells.push({ x, y, a, b, grain });
         }
-        const occulted = scene !== 'milkyway' && scene !== 'oumuamua' && r < (scene === 'moon' ? .63 : .51);
+        const occulted = scene !== 'milkyway' && scene !== 'atlas' && r < (scene === 'moon' ? .63 : .51);
         if (grain > .975 && !occulted) starMap.push({x, y, grain: random(row + 7, col)});
       }
     }
@@ -177,7 +177,7 @@ function startObservatory() {
   function draw() {
     if (!atlas) return;
     rock = .21 * sin(time * .24);
-    const sample = scene === 'oumuamua' ? oumuamuaAt(time) : emission;
+    const sample = scene === 'atlas' ? atlasAt(time) : emission;
     const displayTile = tile * width / canvas.width;
     context.clearRect(0, 0, width, height);
     context.fillStyle = '#1b1825';

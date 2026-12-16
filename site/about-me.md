@@ -1,6 +1,6 @@
 ---
 layout: page.njk
-sky: oumuamua
+sky: atlas
 title: About me
 permalink: /about-me/
 ---

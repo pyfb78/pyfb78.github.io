@@ -184,10 +184,10 @@ const stars = Array.from({ length: 110 }, (_, row) =>
 ).join('\n');
 
 module.exports = async function () {
-  const { oumuamuaAt } = await import('../js/oumuamua.mjs');
-  const oumuamua = oumuamuaAt(0);
+  const { atlasAt } = await import('../js/atlas.mjs');
+  const atlas = atlasAt(0);
   return {
-    oumuamua: plate((x, y) => oumuamua(.966 * x - .259 * y, .259 * x + .966 * y), 99),
+    atlas: plate((x, y) => atlas(.966 * x - .259 * y, .259 * x + .966 * y), 99),
     stars,
     nebula: plate(nebula, 11),
     blackhole: plate(blackHole, 22),

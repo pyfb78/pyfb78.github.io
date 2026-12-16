@@ -122,7 +122,7 @@ footer { border-top: 1px solid var(--line); color: var(--faint); display: flex; 
     color-mix(in srgb, var(--paper) 62%, transparent) 32%, transparent 65%);
 }
 .sky-blackhole { --colors: linear-gradient(155deg, #8738eb 18%, #e44f9b 38%, #ffa25f 50%, #ffda93 58%, #e45687 74%); }
-.sky-oumuamua { --colors: linear-gradient(155deg, #7c4741, #d6926d 45%, #efc198 55%, #87524b); }
+.sky-atlas { --colors: linear-gradient(155deg, #466689, #69ccce 45%, #d3fbe7 55%, #5285a6); }
 .sky-earth { --colors: linear-gradient(125deg, #77ee98 18%, #63c89c 32%, #4186ee 46%, #88debe 58%, #268ee2 68%, #746be6 84%); }
 .sky-moon { --colors: linear-gradient(135deg, #6777d4 25%, #a8caff 38%, #cfb8ff 52%, #8799f2 65%, #6846c2 78%); }
 .sky-saturn { --colors: linear-gradient(152deg, #ab58dc 24%, #f481ad 39%, #ffd181 50%, #ec966c 59%, #bc6ade 72%); }
@@ -153,7 +153,7 @@ footer { border-top: 1px solid var(--line); color: var(--faint); display: flex; 
 :root[data-theme="light"] .sky-sun { --colors: linear-gradient(145deg, #913021, #ce6409 48%, #a43718); }
 :root[data-theme="light"] .sky-moon { --colors: linear-gradient(135deg, #5e839b, #365873 50%, #182d45); }
 :root[data-theme="light"] .sky-milkyway { --colors: linear-gradient(130deg, #353e72, #603386 45%, #953d60 62%, #46417f); }
-:root[data-theme="light"] .sky-oumuamua { --colors: linear-gradient(155deg, #47292c, #9e593a 45%, #61332f); }
+:root[data-theme="light"] .sky-atlas { --colors: linear-gradient(155deg, #163745, #08696b 45%, #42748b); }
 :root[data-theme="light"] .sky-earth { --colors: linear-gradient(125deg, #16654d, #225686 45%, #276966 75%); }
 :root[data-theme="light"] .sky-saturn { --colors: linear-gradient(152deg, #583f75, #9a4b38 48%, #76511d 62%, #694267); }
 :root[data-theme="light"] .sky-comet { --colors: linear-gradient(45deg, #56377f, #16716e 45%, #294c8d); }
@@ -173,7 +173,7 @@ footer { border-top: 1px solid var(--line); color: var(--faint); display: flex; 
   }
   .object { left: 59%; top: 69%; font-size: min(2.2cqw, 1.7cqh); }
   .interior .reading, .post .page-head { background: color-mix(in srgb, var(--paper) 77%, transparent); }
-  body[data-sky="oumuamua"] .shell { padding-bottom: clamp(10rem, 27svh, 19rem); }
+  body[data-sky="atlas"] .shell { padding-bottom: clamp(10rem, 27svh, 19rem); }
   .scene-controls { bottom: max(.65rem, env(safe-area-inset-bottom)); }
 
 }
