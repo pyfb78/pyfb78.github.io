@@ -1,6 +1,7 @@
 ---
 layout: page.njk
 sky: sun
+tags: paperList
 title: Papers
 permalink: /papers/
 ---

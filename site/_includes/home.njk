@@ -8,12 +8,29 @@ layout: base.njk
 <section id="home" aria-labelledby="intro-title">
   <div class="hero">
     <div class="intro">
-      <p class="eyebrow"><span class="location-dot" aria-hidden="true"></span> Cambridge, Massachusetts</p>
-      <h1 id="intro-title">Pavan K.<br>Yeddanapudi</h1>
-      <p class="lede">I’m an MIT undergraduate studying artificial intelligence and mathematics.</p>
+      <h1 id="intro-title">{{ site.title }}</h1>
+      <p>I’m an undergraduate at MIT studying artificial intelligence and mathematics.</p>
+      <p>I’m interested in what we can predict about how models learn, from scaling laws to the effects of different optimizers.</p>
       {% include "profile-links.njk" %}
     </div>
-
+    {% include "sky.njk" %}
   </div>
 </section>
-<footer><span>{{ site.title }}</span><a href="#home">Back to top ↑</a></footer>
+<section class="index-row">
+  <h2>Projects</h2>
+  <div class="reading">{{ collections.projectList[0].templateContent | safe }}</div>
+</section>
+<section class="index-row">
+  <h2>Papers</h2>
+  <div class="reading">{{ collections.paperList[0].templateContent | safe }}</div>
+</section>
+{% if collections.posts.length %}
+<section class="index-row">
+  <h2>Writing</h2>
+  <div>
+    {% for post in collections.posts.slice(0, 3) %}
+    <p><a href="{{ post.url }}">{{ post.data.title | escape }}</a><br><small>{{ post.date | longDate }}</small></p>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

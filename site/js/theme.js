@@ -6,7 +6,7 @@
   }
   let preferred;
   try { preferred = localStorage.getItem("theme"); } catch {}
-  const sync = () => apply(preferred === "light" ? "light" : "dark");
+  const sync = () => apply(preferred || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   sync();
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.querySelector("#theme");

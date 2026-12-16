@@ -14,16 +14,13 @@ module.exports = function (config) {
     "site/media": "media",
     "site/favicon.svg": "favicon.svg",
     assets: "assets",
+    "node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2": "fonts/dm-sans.woff2",
+    "node_modules/@fontsource/dm-sans/files/dm-sans-latin-600-normal.woff2": "fonts/dm-sans-semibold.woff2",
+    "node_modules/@fontsource/dm-sans/LICENSE": "fonts/dm-sans-LICENSE.txt",
     "node_modules/katex/dist/katex.min.css": "math/katex.min.css",
     "node_modules/katex/dist/fonts": "math/fonts",
     "node_modules/katex/LICENSE": "math/LICENSE",
   });
-  for (const family of ["dm-sans", "instrument-serif"]) {
-    config.addPassthroughCopy({
-      [`node_modules/@fontsource/${family}/files/${family}-latin-400-normal.woff2`]: `fonts/${family}.woff2`,
-      [`node_modules/@fontsource/${family}/LICENSE`]: `fonts/${family}-LICENSE.txt`,
-    });
-  }
   config.addPreprocessor("drafts", "md", (data) => {
     if (data.draft && process.env.ELEVENTY_RUN_MODE === "build") return false;
   });

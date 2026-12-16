@@ -1,6 +1,6 @@
 ---
 layout: writing.njk
 sky: moon
-title: Blogs
+title: Blog
 permalink: /blogs/
 ---

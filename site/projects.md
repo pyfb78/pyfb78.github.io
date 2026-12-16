@@ -1,5 +1,6 @@
 ---
 sky: saturn
+tags: projectList
 layout: page.njk
 title: Projects
 description: Selected implementations and experiments from my research.

@@ -11,20 +11,14 @@
   {% if content and 'class="katex"' in content %}<link rel="stylesheet" href="/math/katex.min.css">{% endif %}
   <script>{% include "../js/theme.js" %}</script>
 </head>
-{% set sceneNames = {blackhole: "Accretion disk", sun: "The Sun", moon: "The Moon", milkyway: "The Milky Way", atlas: "3I/ATLAS"} %}
-{% set sceneName = sceneNames[sky] %}
 <body data-sky="{{ sky }}" class="{% if page.url == '/' %}home{% else %}interior{% endif %}{% if readingView %} reading-view{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
-  {% include "sky.njk" %}
   {% include "nav.njk" %}
   <div class="shell">
     <main id="main">{{ content | safe }}</main>
+    {% if page.url != "/" and not readingView %}{% include "sky.njk" %}{% endif %}
   </div>
-  {% if sceneName %}
-  <aside class="scene-controls" aria-label="Background artwork">
-    <span>{{ sceneName }}</span>
-    <button id="motion" type="button" hidden>Pause motion</button>
-  </aside>
+  {% if sceneNames[sky] and not readingView %}
   <script type="module" src="/js/observatory.js"></script>
   {% endif %}
 </body>

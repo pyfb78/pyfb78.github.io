@@ -1,14 +1,14 @@
 [
   {
-    "title": "Home",
-    "path": "/"
+    "title": "Projects",
+    "path": "/projects/"
   },
   {
     "title": "Papers",
     "path": "/papers/"
   },
   {
-    "title": "Blogs",
+    "title": "Blog",
     "path": "/blogs/"
   },
   {

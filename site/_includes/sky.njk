@@ -1,5 +1,17 @@
-<div class="sky sky-{{ sky or 'moon' }}" aria-hidden="true">
+{% set sceneName = sceneNames[sky] %}
+<figure>
+<div class="sky" aria-hidden="true">
   <pre class="stars">{{ skies.stars }}</pre>
   <pre class="object">{{ skies[sky or 'moon'] | escape }}</pre>
   {% if sceneName %}<canvas id="observatory"></canvas>{% endif %}
 </div>
+{% if sceneName %}
+<figcaption hidden>
+  <button id="prev" aria-label="Previous sky">&larr;</button>
+  <span aria-live="polite">{{ sceneName }}</span>
+  <button id="next" aria-label="Next sky">&rarr;</button>
+  <button id="motion" aria-label="Pause motion"></button>
+</figcaption>
+<script type="application/json" id="scenes">{{ sceneNames | dump | safe }}</script>
+{% endif %}
+</figure>
