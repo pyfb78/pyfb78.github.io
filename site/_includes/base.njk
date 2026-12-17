@@ -18,14 +18,14 @@
   {% include "sky.njk" %}
   {% include "nav.njk" %}
   <div class="shell">
-    <main id="main">{{ content | safe }}</main>
+    <main id="main"{% if navActive == "/blogs/" %} class="blog"{% endif %}>{{ content | safe }}</main>
   </div>
   {% if sceneName %}
   <aside class="scene-controls" aria-label="Background artwork">
     <span>{{ sceneName }}</span>
     <button id="motion" type="button" hidden>Pause motion</button>
   </aside>
-  <script type="module" src="/js/observatory.js"></script>
+  <script type="module" src="/js/observatory.js?v={{ observatoryVersion }}"></script>
   {% endif %}
 </body>
 </html>

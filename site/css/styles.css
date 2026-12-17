@@ -94,6 +94,15 @@ footer { border-top: 1px solid var(--line); color: var(--faint); display: flex; 
 .interior main { width: min(42vw, 40rem); }
 .page-head h1 { margin: 0 0 1.5rem; font-size: clamp(3rem, 5vw, 5rem); letter-spacing: -.035em; }
 .reading h2 { font-size: 2rem; }
+.blog { font: 1.0625rem/1.58 "DM Sans", sans-serif; }
+.blog h1, .blog h2, .blog h3 { line-height: 1.22; letter-spacing: -.025em; }
+.blog .page-head h1 { font-size: clamp(1.85rem, 3.6vw, 2.5rem); letter-spacing: -.045em; }
+.blog .reading h2 { font-size: 1.22rem; }
+.blog .topics a, .blog .post-tags { font-size: .94rem; }
+.blog small { font-size: .79rem; line-height: 1.5; }
+@media (max-width: 46rem) {
+  .blog { font-size: 1rem; }
+}
 .post .page-head { margin-top: 1.5rem; }
 .post .reading a { overflow-wrap: anywhere; }
 .reading img { max-width: 100%; height: auto; }

@@ -1,3 +1,5 @@
+const { createHash } = require("node:crypto");
+const { readFileSync } = require("node:fs");
 const markdownIt = require("markdown-it");
 const texmath = require("markdown-it-texmath");
 const katex = require("katex");
@@ -8,6 +10,8 @@ module.exports = function (config) {
     delimiters: ["dollars", "brackets"],
   });
   config.setLibrary("md", markdown);
+  config.addGlobalData("observatoryVersion", () => createHash("sha256")
+    .update(readFileSync("site/js/observatory.js")).digest("hex").slice(0, 12));
   config.addPassthroughCopy({
     "site/css": "css",
     "site/js": "js",
