@@ -9,10 +9,10 @@ function startObservatory() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const glyphs = '.,:;-~=+*oOX%@#';
   const amber = ['#80626b','#b57370','#e68a68','#ffa36e','#ffbd7b','#ffd394','#ffe6be','#fff5da'];
-  const names = JSON.parse(document.querySelector('#scenes').textContent);
-  const scenes = Object.keys(names);
-  let scene = document.body.dataset.sky;
+  const scene = document.body.dataset.sky;
   const palettes = {
+    saturn: [['#756882','#9b8694','#b49a90','#d6ad86','#e5c194','#f3d6ab','#ffe6c0','#fff4dd'],
+      ['#443b56','#594862','#755468','#895d4b','#a3683c','#b47941','#bd8b55','#c89b61']],
     blackhole: [amber, ['#805574','#713d69','#702b59','#832546','#a03628','#bc4a13','#ce6410','#d47e10']],
     atlas: [['#466689','#5285a6','#5cacc1','#69ccce','#85e2d1','#a5f1d9','#d3fbe7','#f5fff7'],
       ['#57728b','#42748b','#297885','#16767a','#08696b','#085b61','#104854','#163745']],
@@ -23,7 +23,7 @@ function startObservatory() {
     milkyway: [['#706497','#8276ab','#9d8dd3','#ada2ed','#d6b2d6','#e8c0c6','#f5d4ae','#fff0d9'],
       ['#585478','#48477c','#46417f','#503886','#603386','#793578','#90365f','#9b3f50']],
   };
-  let [dark, light] = palettes[scene];
+  const [dark, light] = palettes[scene];
   const { sin, cos, exp, hypot, abs, atan2, min, max } = Math;
   let width, height, stepX, stepY, scale, centerX, centerY, cells, atlas, tile;
   let lightTheme, shadedSurface;
@@ -146,6 +146,30 @@ function startObservatory() {
     return (.67 + .28 * z + plasma * .31) * (.62 + .46 * grain);
   }
 
+  function saturnAt(time) {
+    const tilt = .30 + .12 * sin(time * .72);
+    return (a, b, grain) => saturn(a, b, grain, tilt);
+  }
+
+  function saturn(a, b, grain, tilt) {
+    const radius = hypot(a, b);
+    const ring = hypot(a, b / tilt);
+    const inRing = ring > .54 && ring < 1.02 && abs(ring - .85) > .018;
+    // The near half of the rings passes in front of the globe.
+    if (radius < .45 && !(inRing && b > 0)) {
+      const z = Math.sqrt(.45 ** 2 - radius ** 2);
+      const latitude = b * Math.sqrt(1 - tilt ** 2) - z * tilt;
+      const longitude = atan2(a, z) - time * .55;
+      const clouds = sin(longitude * 5 + latitude * 24) + .5 * cos(longitude * 9 - latitude * 37);
+      const bands = .72 + .14 * sin(latitude * 42 + clouds * .5) + .07 * clouds;
+      return bands * (.47 + z * 1.25 - a * .61) * (.88 + grain * .22);
+    }
+    if (!inRing) return 0;
+    const orbit = atan2(b / tilt, a) - time * .48 / ring ** 1.5;
+    const strands = .52 + .18 * cos(ring * 96) + .12 * sin(orbit * 6 + ring * 32);
+    return strands * (ring > .85 ? .72 : 1) * (.8 + grain * .4);
+  }
+
   function galaxy(a, b, grain) {
     const cross = b + a * .28 + .06 * sin(a * 4 + time * .09);
     const dust = sin(a * 12 + 2.4 * sin(b * 18)) + .6 * sin(b * 43 + a * 9 + time * .17);
@@ -156,6 +180,7 @@ function startObservatory() {
   }
 
   const emission = { blackhole: blackHole, sun, moon, milkyway: galaxy };
+  const animated = { saturn: saturnAt, atlas: atlasAt };
   const craters = [[-.26,-.27,.11],[.14,-.37,.10],[-.37,.09,.13],[.05,.26,.16],
     [.22,-.04,.077],[-.19,.36,.056],[-.07,-.06,.05],[.3,.21,.049],[.1,.47,.032]];
 
@@ -169,7 +194,7 @@ function startObservatory() {
   function draw() {
     if (!atlas) return;
     rock = .21 * sin(time * .24);
-    const sample = scene === 'atlas' ? atlasAt(time) : emission[scene];
+    const sample = animated[scene]?.(time) ?? emission[scene];
     const displayTile = tile * width / canvas.width;
     context.clearRect(0, 0, width, height);
     for (const star of starMap) {
@@ -193,16 +218,6 @@ function startObservatory() {
     }
   }
 
-  function changeScene(direction) {
-    scene = scenes[(scenes.indexOf(scene) + direction + scenes.length) % scenes.length];
-    [dark, light] = palettes[scene];
-    document.querySelector('figcaption span').textContent = names[scene];
-    time = 0;
-    resize();
-  }
-  document.querySelector('#prev').addEventListener('click', () => changeScene(-1));
-  document.querySelector('#next').addEventListener('click', () => changeScene(1));
-
   function animate(now) {
     if (now - last >= 50) {
       const dt = last ? min((now - last) / 1000, .12) : 0;
@@ -216,9 +231,8 @@ function startObservatory() {
     cancelAnimationFrame(frame);
     last = 0;
     if (!paused && visible && !document.hidden) frame = requestAnimationFrame(animate);
-    button.title = paused ? 'Play motion' : 'Pause motion';
+    button.title = `${paused ? 'Play' : 'Pause'} animation: ${button.dataset.name}`;
     button.setAttribute('aria-label', button.title);
-    button.dataset.paused = String(paused);
   }
   button.addEventListener('click', () => { paused = !paused; sync(); });
   reduce.addEventListener('change', () => { paused = reduce.matches; sync(); });
@@ -227,6 +241,6 @@ function startObservatory() {
   new MutationObserver(resize).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   new ResizeObserver(resize).observe(canvas);
   resize();
-  document.querySelector('figcaption').hidden = false;
+  button.hidden = false;
   sync();
 }

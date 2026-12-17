@@ -6,12 +6,6 @@
   {% if sceneName %}<canvas id="observatory"></canvas>{% endif %}
 </div>
 {% if sceneName %}
-<figcaption hidden>
-  <button id="prev" aria-label="Previous sky">&larr;</button>
-  <span aria-live="polite">{{ sceneName }}</span>
-  <button id="next" aria-label="Next sky">&rarr;</button>
-  <button id="motion" aria-label="Pause motion"></button>
-</figcaption>
-<script type="application/json" id="scenes">{{ sceneNames | dump | safe }}</script>
+<button hidden type="button" id="motion" data-name="{{ sceneName }}"></button>
 {% endif %}
 </figure>

@@ -19,7 +19,7 @@ Open the local address printed by Eleventy (usually http://localhost:8080). Run 
 - Edit the About me page in `site/about-me.md` and the bibliography in `site/publications.md`.
 - Put project descriptions in `site/projects.md`. The full CV is `assets/Pavan_Yeddanapudi_CV.pdf`. Replace that file to update the CV.
 - Site metadata and the navigation are in `site/_data/`. Reusable layouts are in `site/_includes/`, and theme styles are in `site/css/styles.css`.
-- The inline ASCII skies live in `site/js/observatory.js`. Use the arrows to switch scenes and the play/pause button to control motion. Reduced-motion preferences start the scene paused. Pages select their initial illustration through `sky` in front matter. Static illustrations and no-JavaScript fallbacks are generated in `site/_data/skies.js`.
+- The inline ASCII skies live in `site/js/observatory.js`. Click the artwork or focus it and press Enter or Space to pause or resume. Reduced-motion preferences start the scene paused. Pages select their illustration through `sky` in front matter. Static illustrations and no-JavaScript fallbacks are generated in `site/_data/skies.js`.
 
 ## Adding a blog post or thought
 
