@@ -26,7 +26,6 @@ function startObservatory() {
   let width, height, stepX, stepY, scale, centerX, centerY, cells, atlas, tile;
   let lightTheme, shadedSurface;
   let time = 0, last = 0, frame = 0, visible = true, paused = reduce.matches;
-  let wakes = [], previous = null;
   const starMap = [];
 
   function random(col, row) {
@@ -95,7 +94,7 @@ function startObservatory() {
   }
 
   // An inclined disk crosses a lensed image of its far side. Orbital phase
-  // travels along the filaments while pointer wakes locally bend their path.
+  // travels along the filaments.
   function blackHole(a, b, grain) {
     const radius = hypot(a, b);
     const angle = atan2(b, a);
@@ -189,16 +188,7 @@ function startObservatory() {
         tile, tile, star.x, star.y, displayTile, displayTile);
     }
     for (const cell of cells) {
-      let { a, b } = cell;
-      for (const wake of wakes) {
-        const dx = a - wake.a, dy = b - wake.b;
-        const d2 = dx * dx + dy * dy;
-        if (d2 > .32) continue;
-        const pull = wake.strength * exp(-12 * d2);
-        a += pull * (wake.dx - dy * .33);
-        b += pull * (wake.dy + dx * .33);
-      }
-      const intensity = sample(a, b, cell.grain);
+      const intensity = sample(cell.a, cell.b, cell.grain);
       if (intensity < 0 && lightTheme) {
         context.fillRect(Math.floor(cell.x), Math.floor(cell.y), Math.ceil(stepX) + 1, Math.ceil(stepY) + 1);
         continue;
@@ -215,32 +205,10 @@ function startObservatory() {
     }
   }
 
-  function disturbSky(event) {
-    if (paused || event.target.closest?.('a, button')) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = (event.clientX - rect.left - centerX) / scale;
-    const y = (event.clientY - rect.top - centerY) / scale;
-    const a = x * .966 - y * .259, b = x * .259 + y * .966;
-    if (previous && hypot(a - previous.a, b - previous.b) < .045) return;
-    const clamp = n => max(-.22, min(.22, n));
-    wakes.push({ a, b, dx: previous ? clamp(previous.a - a) : 0,
-      dy: previous ? clamp(previous.b - b) : 0, strength: 1 });
-    if (wakes.length > 8) wakes.shift();
-    previous = { a, b };
-  }
-  window.addEventListener('pointermove', disturbSky, { passive: true });
-  window.addEventListener('pointerdown', event => {
-    previous = null;
-    disturbSky(event);
-  }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { previous = null; });
-
   function animate(now) {
     if (now - last >= 50) {
       const dt = last ? min((now - last) / 1000, .12) : 0;
       time += dt;
-      for (const wake of wakes) wake.strength *= exp(-dt * 2.2);
-      wakes = wakes.filter(wake => wake.strength > .035);
       draw();
       last = now;
     }

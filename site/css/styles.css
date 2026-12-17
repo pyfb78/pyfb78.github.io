@@ -4,8 +4,9 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Instrument Serif";
-  src: url("/fonts/instrument-serif.woff2") format("woff2");
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-semibold.woff2") format("woff2");
+  font-weight: 600;
   font-display: swap;
 }
 :root {
@@ -18,7 +19,6 @@
   --line: #363538;
   --tab: #222226;
   --stars: #898096;
-  --display: "Instrument Serif", Georgia, serif;
   --mono: ui-monospace, "DejaVu Sans Mono", monospace;
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
 }
@@ -58,7 +58,8 @@ section[id], main[id] { scroll-margin-top: 5.25rem; }
 .eyebrow, .scene-controls, .venue, footer, .post small, .record small { font: .7rem/1.6 var(--mono); }
 .eyebrow { color: var(--muted); display: flex; align-items: center; gap: .7rem; text-transform: uppercase; letter-spacing: .13em; margin: 0 0 1.65rem; }
 .location-dot { width: .43rem; height: .43rem; border-radius: 50%; background: var(--accent); }
-h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.04; }
+h1, h2, h3, strong { font-weight: 600; }
+h1, h2, h3 { line-height: 1.04; }
 .hero h1 { font-size: clamp(4rem, 6.9vw, 7.7rem); margin: 0 0 1.5rem; line-height: .92; letter-spacing: -.035em; }
 .lede { color: var(--muted); max-width: 24rem; line-height: 1.5; margin-bottom: 1.5rem; }
 .profile-links, .topics, .post-tags { display: flex; flex-wrap: wrap; align-items: baseline; }
@@ -81,9 +82,7 @@ p { margin: 0 0 1rem; }
 .reading > :first-child { margin-top: 0; }
 .reading > :last-child { margin-bottom: 0; }
 .venue { display: block; color: var(--accent); letter-spacing: .09em; margin-bottom: .85rem; }
-.citation strong { font-weight: 600; }
-.citation > div > a { display: inline-block; text-decoration: none; font: clamp(1.8rem, 3vw, 2.7rem)/1.05 var(--display); }
-.citation > div > a strong { font-weight: 400; }
+.citation > div > a { display: inline-block; text-decoration: none; font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.05; }
 .citation p { margin: .95rem 0 0; font-size: .96rem; }
 .citation .paper-links { font: .8rem/1.7 var(--mono); }
 .topics { gap: .4rem; margin-bottom: 1.35rem; }
@@ -164,7 +163,7 @@ footer { border-top: 1px solid var(--line); color: var(--faint); display: flex; 
   .monogram { gap: .3rem; }
   .hero { min-height: calc(98svh - 3.5rem); align-items: flex-start; }
   .intro { padding: 3.5rem 0 0; }
-  .hero h1 { font-size: clamp(3.8rem, 12vw, 6rem); }
+  .hero h1 { font-size: clamp(2.5rem, 12vw, 6rem); }
   .interior main { width: 100%; }
   .interior .shell { padding-top: 2.8rem; }
   .sky::after {
