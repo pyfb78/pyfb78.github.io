@@ -9,11 +9,22 @@
   <link rel="icon" href="{{ site.icon }}" type="image/svg+xml" sizes="any">
   <link rel="preload" as="font" href="/fonts/bricolage.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
+  {% if page.url == "/" %}
+  <script>
+    const formerSections = { "#papers": "/papers/", "#blogs": "/blogs/", "#thoughts": "/thoughts/" };
+    function redirectFormerSection() {
+      if (Object.hasOwn(formerSections, location.hash)) location.replace(formerSections[location.hash]);
+    }
+    redirectFormerSection();
+    window.addEventListener("hashchange", redirectFormerSection);
+  </script>
+  {% endif %}
   <script>{% include "../js/theme.js" %}</script>
   <style>{% include "../css/styles.css" %}</style>
   {% if content and 'class="katex"' in content %}<link rel="stylesheet" href="/math/katex.min.css">{% endif %}
 </head>
-<body class="{% if page.url == '/' %}home{% else %}interior{% endif %}{% if page.url == '/writing/' or section == '/writing/' %} writing{% endif %}">
+<body class="{% if page.url == '/black-hole/' %}home{% else %}interior{% endif %}">
+  {% if page.url != '/black-hole/' %}<div class="panorama" aria-hidden="true"></div>{% endif %}
   <a class="skip" href="#main">Skip to content</a>
   {% include "nav.njk" %}
   <main id="main">{{ content | safe }}</main>

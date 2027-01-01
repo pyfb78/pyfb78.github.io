@@ -3,7 +3,7 @@ layout: base.njk
 templateEngineOverride: njk,md
 title: Pavan K. Yeddanapudi
 note: Cambridge, Massachusetts
-permalink: /about-me/
+permalink: /
 ---
 <img class="profile-photo" src="/media/pavan.webp" width="722" height="800" alt="{{ site.title }}">
 <header class="page-head profile-head">

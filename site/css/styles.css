@@ -23,7 +23,7 @@
   --accent: #7b4015;
   --soft: #ffe4bc;
   --muted: #6b5746;
-  --focus: 46% center;
+  --focus: 46%;
 }
 :root:is([data-theme="dark"], [data-theme="horizon"]) {
   color-scheme: dark;
@@ -51,10 +51,6 @@ a { color: inherit; text-decoration: none; }
   width: min(100%, 650px);
   margin-inline: auto;
   padding-inline: 1.5rem;
-}
-.writing main {
-  width: min(100%, 848px);
-  padding-inline: clamp(1rem, 3vw, 1.5rem);
 }
 .menu {
   position: relative;
@@ -129,15 +125,27 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
   background: #080f12;
 }
-.scene picture, .scene canvas { position: absolute; inset: 0 -2.5%; width: 105%; height: 100%; }
-.scene img, [data-theme="horizon"] .interior::before {
-  left: 50%;
+/* Keep the original framing. The 4K frame starts 534 pixels into the
+   2560px panorama, so the upload supplies the sky to the left of the ship. */
+.scene .sky, .scene canvas { position: absolute; inset: 0 -2.5%; width: 105%; height: 100%; }
+.panorama {
+  position: absolute;
+  left: var(--focus);
   top: 50%;
-  width: 105vw;
-  height: 102%;
-  transform: translate(-50%, -50%);
+  width: max(105vw, 244vh);
+  width: max(105vw, 244dvh);
+  aspect-ratio: 2560 / 1070;
+  transform-origin: 0 0;
+  transform: translate(calc(-1 * var(--focus)), -50%);
+  background: url("/media/black-hole.webp") bottom / 100% auto no-repeat;
 }
-.scene img { position: absolute; object-fit: cover; object-position: var(--focus); }
+.panorama::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 20.86%;
+  background: url("/media/black-hole-4k.jpg") center / 100% 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 6%);
+}
 .scene canvas { inset-inline: -9%; width: 118%; }
 .scene::after {
   position: absolute;
@@ -145,7 +153,7 @@ a { color: inherit; text-decoration: none; }
   inset: 0;
   background: linear-gradient(0deg, #090c12b3, transparent 18%);
 }
-:root:is([data-theme="dark"], [data-theme="horizon"]) .scene img { opacity: .9; }
+:root:is([data-theme="dark"], [data-theme="horizon"]) .scene .sky { opacity: .9; }
 .home h1 {
   padding: 2rem;
   color: #fff9ea;
@@ -163,27 +171,28 @@ a { color: inherit; text-decoration: none; }
 }
 /* Turn the panorama on portrait displays to keep the ship and planet in view. */
 @media (orientation: portrait) {
-  :root { --focus: 36% center; }
-  .scene img, [data-theme="horizon"] .interior::before {
-    width: 100vh;
-    width: 100dvh;
-    height: 105vw;
-    transform: translate(-50%, -50%) rotate(90deg);
+  :root { --focus: 36%; }
+  .panorama {
+    width: max(100vh, 252vw);
+    width: max(100dvh, 252vw);
+    left: 50%;
+    top: var(--focus);
+    transform: rotate(90deg) translate(calc(-1 * var(--focus)), -50%);
   }
   .scene::after { background: linear-gradient(0deg, #06090ef5, #06090e99 13%, transparent 30%); }
 }
 
 @media (orientation: portrait) and (max-height: 620px) {
-  :root { --focus: 26% center; }
+  :root { --focus: 26%; }
   .scene::after { background: linear-gradient(0deg, #06090efa, #06090ebd 18%, transparent 36%); }
 }
 
 /* Reading pages */
-[data-theme="horizon"] .interior::before {
-  content: "";
+.interior .panorama { display: none; }
+[data-theme="horizon"] .interior .panorama {
+  display: block;
   position: fixed;
   z-index: -1;
-  background: url("/media/black-hole.webp") var(--focus) / cover;
   opacity: .12;
 }
 .interior main { padding-block: 2rem 4rem; overflow-wrap: anywhere; }
@@ -293,7 +302,7 @@ small, .paper-links { font-size: 1rem; line-height: 1.45; color: var(--muted); }
   .interior main a { transition: none; }
 }
 @media print {
-  .menu, .scene, .interior::before { display: none; }
+  .menu, .scene, [data-theme="horizon"] .interior .panorama { display: none; }
   body, .home, .home h1 { color: black; background: white; text-shadow: none; }
   .interior main { width: auto; padding: 0; }
 }

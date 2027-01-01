@@ -1,5 +1,5 @@
 [
-  { "title": "About", "path": "/about-me/" },
+  { "title": "About", "path": "/" },
   { "title": "Writing", "path": "/writing/" },
   { "title": "Research & Preprints", "path": "/research/" },
   { "title": "CV", "key": "cv" },

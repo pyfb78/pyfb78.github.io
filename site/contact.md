@@ -3,7 +3,7 @@ layout: page.njk
 templateEngineOverride: njk,md
 title: About & contact
 permalink: /contact/
-section: /about-me/
+section: /
 portrait: true
 ---
 I’m an MIT undergraduate studying Artificial Intelligence and Mathematics in Cambridge, Massachusetts. My work brings together machine learning, information theory, and optimal transport.

@@ -1,5 +1,5 @@
 // Pan the sky and foreground dust at different speeds.
-const picture = document.querySelector(".scene picture");
+const picture = document.querySelector(".scene .sky");
 const dust = document.querySelector(".scene canvas");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const ctx = dust.getContext("2d");
