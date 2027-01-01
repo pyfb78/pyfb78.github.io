@@ -1,6 +1,6 @@
 ---
 title: How large is a large batch?
-date: 2027-01-01
+date: 2026-12-10
 tags: [Optimization, Scaling laws]
 blurb: &summary In my 18.S995 final project, a batch of 10 went from being large to being small in the first 512,000 tokens of training. What does this have to do with how we should scale the learning rate for RMSProp?
 description: *summary
@@ -8,25 +8,33 @@ description: *summary
 
 *Pavan Yeddanapudi · MIT 18.S995 final project, Fall 2026*
 
+## tl;dr
+
+If I quadruple my batch size, should I double my learning rate or quadruple it? For scalar RMSProp, my answer depends on how much of the squared gradient comes from noise. When noise dominates, I'd double the learning rate. When the signal dominates, I'd quadruple it. I derived a rule that interpolates between the two and tested it on Gaussian regression, handwritten digits and TinyStories. On TinyStories, my rule matched the smaller batch's loss curves more closely than square root scaling did, even though it did a worse job of matching the effective step per example.
+
+## Introduction and Motivation
+
 If I were to tell you that I trained a language model with a batch size of 10, would you consider this to be a large batch size? I would imagine that most people, myself included, would say no. However, in one of the experiments I ran for my 18.S995 final project, I would argue that 10 was a fairly large batch size when I started training the model, and a small one by the time I had trained it on 512,000 tokens. I hadn't changed the model architecture, the dataset, or even what I considered to be a single training example. So what exactly changed?
 
 The question I was originally interested in was a little different. Suppose I spend a good amount of time tuning the hyperparameters of a model, and now I have access to more GPUs and would like to increase my batch size. How should I change my learning rate so that after seeing the same amount of data, my model has learned roughly the same thing?
 
-Say I increase my batch size by a factor of 4. I now get to update my model only once for every 4 updates I made before, so it seems fairly reasonable to me that I should just multiply my learning rate by 4. However, if you look at the [square root scaling rule for RMSProp and Adam](https://arxiv.org/abs/2205.10287), it suggests that I multiply my learning rate by 2. Where did the other factor of 2 go?
+Say I increase my batch size by a factor of 4. I now get to update my model only once for every 4 updates I made before, so it seems fairly reasonable to me that I should just multiply my learning rate by 4. However, the square root scaling rule for RMSProp and Adam proposed by Malladi et al. [[1]](https://arxiv.org/abs/2205.10287) suggests that I multiply my learning rate by 2. Where did the other factor of 2 go?
 
-## Why should there be a critical batch size at all?
+## Related Works
+
+### Why should there be a critical batch size at all?
 
 Suppose I give you 100 examples and ask you to perform a single gradient update. You also have the option of seeing another 100 examples before making the update. Would you take them?
 
 Well, if the first 100 examples all give you wildly different directions in which to move, you probably would. However, if I were to split the first 100 examples into two groups of 50 and both groups gave you almost the exact same gradient, what do you really gain from seeing another 100? Personally, I'd much rather make the update and see what the next 100 examples have to say about my model *after* I've changed it.
 
-To me, this is the most interesting part of [An Empirical Model of Large-Batch Training by McCandlish et al.](https://arxiv.org/pdf/1812.06162). Take a look at [Figure 6](https://arxiv.org/pdf/1812.06162#page=11). They train a classifier on images of house numbers and plot the same runs twice. On the left, they show how the classifier improves with the number of updates, and on the right, with the number of examples. For small batches, the curves roughly coincide on the right. For large batches, they roughly coincide on the left.
+To me, this is the most interesting part of *An Empirical Model of Large-Batch Training* by McCandlish et al. [[2]](https://arxiv.org/pdf/1812.06162). Take a look at [Figure 6](https://arxiv.org/pdf/1812.06162#page=11). They train a classifier on images of house numbers and plot the same runs twice. On the left, they show how the classifier improves with the number of updates, and on the right, with the number of examples. For small batches, the curves roughly coincide on the right. For large batches, they roughly coincide on the left.
 
 Think about what this means. In the first case, by doubling my batch size, I can get to the same loss in roughly half as many updates while using about the same amount of data. In the second case, I'm now processing twice as much data to get to the same loss in roughly the same number of updates. All of a sudden, having access to twice as many GPUs seems a lot less useful.
 
 They call the batch size around which we transition between these two regimes the **critical batch size**. In their house number experiment this was around 64 early on and grew as training progressed. Thus, even if I tell you exactly which model I'm training and on what data, you still need to know how far I want to train it.
 
-## What does the loss landscape have to do with this?
+### What does the loss landscape have to do with this?
 
 One thing that bothered me about the example I gave above is that I never specified *how* the two groups of 50 disagreed. Suppose I'm at the bottom of a very narrow valley, trying to make my way down the length of it. If I make a small error in how far I go along the valley, my loss might barely change. If I make an equally small error going up one of the walls, my loss could increase quite a bit. As such, I'd be willing to spend a lot more compute averaging out the second kind of error.
 
@@ -46,7 +54,11 @@ Across very different tasks, [this simpler quantity generally predicted the orde
 
 I found this particularly interesting because in trying to answer my original question about RMSProp, I ended up with essentially the same ratio for a very different reason.
 
-## Where did the factor of 2 go?
+## Experiments
+
+I wanted to see how closely I could reproduce a small batch's loss curve with fewer updates. To do that, I first needed a rule for how to change the learning rate.
+
+### Where did the factor of 2 go?
 
 For simplicity, I used **scalar RMSProp**. I keep a single exponential moving average $v$ of the squared length of my minibatch gradient $g_B$ and use it to normalize the update for every parameter. Ignoring a small numerical stabilizer, the update is
 
@@ -69,11 +81,11 @@ Now suppose almost all of this quantity comes from noise. When I quadruple my ba
 
 On the other hand, if most of the contribution comes from the signal, changing the batch size barely affects the denominator. In this case I have to multiply the learning rate by 4 myself. The two contributions are equal precisely when $B = B_{\mathrm{simple}}$.
 
-## What if the weights are oscillating?
+### What if the weights are oscillating?
 
 Thus far, I've conveniently assumed that my weights stay fixed while I reason about how they change. In reality, the weights can oscillate quite a bit. If I keep jumping from one side of the valley to the other, my average position could be right in the middle. The gradient across the valley at this average position could be zero, even though at every single step I have a fairly large gradient across the valley. RMSProp remembers all of these gradients through their squared lengths.
 
-With this in mind, I used the idea of a [central flow from Cohen et al.](https://arxiv.org/abs/2410.24206) to model how the average position of the weights evolves. Let $\langle\cdot\rangle$ denote a local average over time. The crossover batch size I get for scalar RMSProp is
+With this in mind, I used the idea of a central flow from Cohen et al. [[3]](https://arxiv.org/abs/2410.24206) to model how the average position of the weights evolves. Let $\langle\cdot\rangle$ denote a local average over time. The crossover batch size I get for scalar RMSProp is
 
 $$
 B_* = \frac{\langle \operatorname{tr} C(w_t)\rangle}
@@ -98,7 +110,7 @@ Why bother changing $\beta$? Suppose my optimizer remembers roughly the last 100
 
 The derivation in the appendix also rescales the initial moving average. Under the assumptions there, the smooth trajectories agree even while the moving averages are catching up. This is a fairly strong statement about a continuous model, so I was curious how much of it would actually hold up when I trained something.
 
-## How close do the runs actually get?
+### How close do the runs actually get?
 
 I started with Gaussian linear regression in 63 dimensions. Why 63? For this particular problem the crossover is exactly one more than the dimension, so I get a nice batch size of 64. Additionally, this ratio stays constant throughout training, which makes my life a lot easier.
 
@@ -118,9 +130,9 @@ Here I think it's worth going back to what I meant by having two models learn th
 
 I also tried applying the same rule to the usual version of RMSProp, where each parameter has its own moving average. On a shorter Digits run, the loss discrepancy at 512 reached 9.02%. In hindsight, there's no particular reason why two weights in completely different layers should have the same ratio of noise to signal, so asking a single learning rate to compensate for both is a pretty strong assumption.
 
-## So is 10 a large batch size?
+### So is 10 a large batch size?
 
-For my last experiment, I trained a GPT-2 style model with 124 million parameters on [TinyStories](https://arxiv.org/abs/2305.07759). A single example here is a sequence of 256 tokens. I first trained with a batch size of 1, estimating the simple noise scale on 128 sequences every 1,000 training sequences. I then used these estimates from the reference run to set the learning rates for batches of 5, 10, 20 and 25 at the corresponding points in training.
+For my last experiment, I trained a GPT-2 style model with 124 million parameters on TinyStories [[4]](https://arxiv.org/abs/2305.07759). A single example here is a sequence of 256 tokens. I first trained with a batch size of 1, estimating the simple noise scale on 128 sequences every 1,000 training sequences. I then used these estimates from the reference run to set the learning rates for batches of 5, 10, 20 and 25 at the corresponding points in training.
 
 [![The estimated crossover rises sharply early in training and then fluctuates. The other panels show the two gradient moments, learning rates and effective step ratios.](/media/batch-size/llm_diagnostics.png)](/media/batch-size/llm_diagnostics.png)
 
@@ -132,11 +144,27 @@ Thus, the estimated crossover went from 1.35 to 12.94. For a batch of 10, noise 
 
 On the left I used my rule, and on the right I used the square root rule derived using stochastic differential equations (SDEs). The dashed curve is the same batch of 1 run in both columns. Over 12.8 million training tokens, my rule came closer to the reference training and validation losses at all four batch sizes. At a batch size of 25, the training loss discrepancy went from 5.28% to 1.23%.
 
-Now, there is something fairly odd about this result. Look back at the bottom right plot of the [previous figure](/media/batch-size/llm_diagnostics.png). I plotted the effective step per example, $\eta/(B\sqrt{v+\varepsilon})$, divided by that of the reference run. If everything worked out exactly as I'd hoped, I'd get a horizontal line at 1. At a batch size of 25, the RMS deviation from 1 was **46% with my rule and 18% with the square root rule**. The instantaneous version of the quantity I had set out to match was actually further off!
+## Discussion
+
+On Digits, the loss curves looked a lot more similar than the weights did. On TinyStories, I ran into an even stranger version of this problem. Look back at the bottom right plot of the [diagnostics figure](/media/batch-size/llm_diagnostics.png). I plotted the effective step per example, $\eta/(B\sqrt{v+\varepsilon})$, divided by that of the reference run. If everything worked out exactly as I'd hoped, I'd get a horizontal line at 1. At a batch size of 25, the RMS deviation from 1 was **46% with my rule and 18% with the square root rule**. The instantaneous version of the quantity I had set out to match was actually further off!
 
 Part of the issue is that I changed the learning rate as soon as I got a new estimate of $B_*$, whereas the moving average still remembered what had happened beforehand. I also only ran each configuration once, changed several optimizer settings together, and used extra computation to get the estimates from the reference run. As such, I can't say how much of the improvement came from updating $B_*$ or whether I saved any compute.
 
-To me, the most interesting question to come out of this project is what exactly we want to preserve when we change the batch size. If all I want to do is transfer a training recipe to a larger machine, I'd be fairly happy with the curves on the left. However, if I want to claim that I understand how the optimizer moves through the loss landscape, I now have to explain how I got such similar loss curves while getting the step sizes so wrong. I'd like to see what happens if I give my estimate of the noise scale the same memory as the optimizer itself.
+## Conclusion
+
+So how large is a large batch? For scalar RMSProp, I'd compare the batch size to the point where noise and signal contribute equally to the optimizer's moving average. In my TinyStories run, my estimate of that point went from about 1 sequence to 13 in the first 512,000 tokens. That's how a batch of 10 went from large to small.
+
+To me, the most interesting question to come out of this project is what exactly we want to preserve when we change the batch size. If all I want to do is transfer a training recipe to a larger machine, I'd be fairly happy with the TinyStories loss curves. However, if I want to claim that I understand how the optimizer moves through the loss landscape, I now have to explain how I got such similar loss curves while getting the step sizes so wrong. I'd like to see what happens if I give my estimate of the noise scale the same memory as the optimizer itself.
+
+## References
+
+[1] S. Malladi, K. Lyu, A. Panigrahi, and S. Arora, “[On the SDEs and Scaling Rules for Adaptive Gradient Algorithms](https://arxiv.org/abs/2205.10287),” arXiv:2205.10287, 2022.
+
+[2] S. McCandlish, J. Kaplan, D. Amodei, and OpenAI Dota Team, “[An Empirical Model of Large-Batch Training](https://arxiv.org/abs/1812.06162),” arXiv:1812.06162, 2018.
+
+[3] J. M. Cohen, A. Damian, A. Talwalkar, J. Z. Kolter, and J. D. Lee, “[Understanding Optimization in Deep Learning with Central Flows](https://arxiv.org/abs/2410.24206),” arXiv:2410.24206, 2024.
+
+[4] R. Eldan and Y. Li, “[TinyStories: How Small Can Language Models Be and Still Speak Coherent English?](https://arxiv.org/abs/2305.07759)” arXiv:2305.07759, 2023.
 
 ## Appendix
 
