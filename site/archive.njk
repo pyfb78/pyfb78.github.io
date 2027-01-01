@@ -4,14 +4,11 @@ title: Writing
 permalink: /writing/
 ---
 {% if collections.writing.length %}
-<div class="filters" role="search" aria-label="Filter writing" hidden>
-  <div class="topic-options" role="group" aria-label="Filter by topic">
-    <button type="button" data-topic="" aria-pressed="true">All</button>
-    {% for tag in collections.writing | writingTopics %}
-    <button type="button" data-topic="{{ tag | slugify }}" aria-pressed="false">{{ tag | escape }}</button>
-    {% endfor %}
-  </div>
-  <input type="search" placeholder="Search writing" aria-label="Search writing">
+<div class="filters" role="group" aria-label="Filter by topic" hidden>
+  <button type="button" data-topic="" aria-pressed="true">All</button>
+  {% for tag in collections.writing | writingTopics %}
+  <button type="button" data-topic="{{ tag | slugify }}" aria-pressed="false">{{ tag | escape }}</button>
+  {% endfor %}
 </div>
 <p class="filter-status" role="status"></p>
 {% endif %}

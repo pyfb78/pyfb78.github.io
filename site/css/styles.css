@@ -233,36 +233,28 @@ small, .paper-links { font-size: 1rem; line-height: 1.45; color: var(--muted); }
 .interior main :is(.citation h2, .record h2) a:is(:hover, :focus-visible) { color: var(--accent); }
 
 .topics { font-size: 1rem; }
-.filters:not([hidden]), .topic-options {
+.filters:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .4rem;
+  margin-bottom: 2rem;
 }
-.filters:not([hidden]) { gap: 1rem; justify-content: space-between; margin-bottom: 2rem; }
-.filters :is(input, button) {
+.filters button {
   font: 1rem/1.4 "DM Sans", system-ui, sans-serif;
   border-radius: 3px;
   padding: .35rem .75rem;
   border: 1px solid transparent;
+  cursor: pointer;
+  background: var(--soft);
+  color: var(--accent);
 }
-.filters button { cursor: pointer; background: var(--soft); color: var(--accent); }
 .filters button:is(:hover, :focus-visible, [aria-pressed="true"]) {
   background: var(--accent);
   color: var(--paper);
 }
-.filters input {
-  width: min(100%, 14rem);
-  color: var(--ink);
-  background: var(--paper);
-  border-color: var(--muted);
-}
-.filters input::placeholder, .filter-status { color: var(--muted); opacity: 1; }
-.filter-status { font-size: 1rem; }
+.filter-status { font-size: 1rem; color: var(--muted); }
 .filter-status:empty { margin: 0; }
-@media (max-width: 40rem) {
-  .filters input { width: 100%; }
-}
 .post-list, .post-tags { list-style: none; padding: 0; margin: 0; }
 .post-list > li { margin-bottom: 2rem; }
 .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-block: .6rem; }

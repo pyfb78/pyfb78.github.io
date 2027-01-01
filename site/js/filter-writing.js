@@ -1,6 +1,5 @@
 (() => {
   const filters = document.querySelector(".filters");
-  const search = filters.querySelector("input");
   const buttons = filters.querySelectorAll("button");
   const posts = Array.from(document.querySelectorAll(".post-list > li"), post => ({
     post,
@@ -8,22 +7,15 @@
   }));
   const status = document.querySelector(".filter-status");
   const url = new URL(location.href);
-  let topic = "";
 
-  function filter() {
-    const query = search.value.trim().toLowerCase();
+  function selectTopic(topic) {
     let count = 0;
     for (const { post, topics } of posts) {
-      const matchesTopic = !topic || topics.includes(topic);
-      post.hidden = !matchesTopic || !post.textContent.toLowerCase().includes(query);
+      post.hidden = !!topic && !topics.includes(topic);
       if (!post.hidden) count++;
     }
-    status.textContent = count === 0 ? "No matching posts. Try a different topic or search."
-      : topic || query ? count + (count === 1 ? " post" : " posts") : "";
-  }
+    status.textContent = topic ? count + (count === 1 ? " post" : " posts") : "";
 
-  function selectTopic(value) {
-    topic = value;
     for (const button of buttons) {
       button.setAttribute("aria-pressed", button.dataset.topic === topic);
     }
@@ -32,7 +24,6 @@
       else url.searchParams.delete("topic");
       history.replaceState(history.state, "", url);
     }
-    filter();
   }
 
   for (const control of document.querySelectorAll("[data-topic]")) {
@@ -42,7 +33,6 @@
       selectTopic(control.dataset.topic);
     });
   }
-  search.addEventListener("input", filter);
   filters.hidden = false;
   const requested = url.searchParams.get("topic");
   selectTopic(Array.from(buttons).some(button => button.dataset.topic === requested) ? requested : "");

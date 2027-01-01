@@ -15,7 +15,7 @@ Open the local address printed by Eleventy (usually http://localhost:8080). Run 
 
 ## Editing the site
 
-- About is the homepage. The planet icon opens `/black-hole/` using `site/_includes/black-hole.njk`. The Writing index in `site/archive.njk` combines blog posts and thoughts. Visitors can search the list and filter by tags from published entries.
+- About is the homepage. The planet icon opens `/black-hole/` using `site/_includes/black-hole.njk`. The Writing index in `site/archive.njk` combines blog posts and thoughts. Visitors can filter the list by topic.
 - Edit the About me page in `site/about-me.md` and the bibliography in `site/publications.md`.
 - Put project descriptions in `site/projects.md`. The full CV is `assets/Pavan_Yeddanapudi_CV.pdf`. Replace that file to update the CV.
 - Site metadata and the navigation are in `site/_data/`. Reusable layouts are in `site/_includes/`, and theme styles are in `site/css/styles.css`.
