@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="horizon">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@
   <style>{% include "../css/styles.css" %}</style>
   {% if content and 'class="katex"' in content %}<link rel="stylesheet" href="/math/katex.min.css">{% endif %}
 </head>
-<body class="{% if page.url == '/' %}home{% else %}interior{% endif %}">
+<body class="{% if page.url == '/' %}home{% else %}interior{% endif %}{% if page.url == '/writing/' or section == '/writing/' %} writing{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
   {% include "nav.njk" %}
   <main id="main">{{ content | safe }}</main>

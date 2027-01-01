@@ -3,10 +3,22 @@ layout: page.njk
 title: Writing
 permalink: /writing/
 ---
+{% if collections.writing.length %}
+<div class="filters" role="search" aria-label="Filter writing" hidden>
+  <div class="topic-options" role="group" aria-label="Filter by topic">
+    <button type="button" data-topic="" aria-pressed="true">All</button>
+    {% for tag in collections.writing | writingTopics %}
+    <button type="button" data-topic="{{ tag | slugify }}" aria-pressed="false">{{ tag | escape }}</button>
+    {% endfor %}
+  </div>
+  <input type="search" placeholder="Search writing" aria-label="Search writing">
+</div>
+<p class="filter-status" role="status"></p>
+{% endif %}
 <nav aria-label="Choose a post">
 <ul class="post-list">
   {% for post in collections.writing %}
-  <li>
+  <li data-topics="{% for tag in post.data.tags %}{{ tag | slugify }} {% endfor %}">
     <a href="{{ post.url }}">{{ post.data.title | escape }}</a>
     <div class="post-meta">
       <small>{{ post.date | shortDate }}{% if post.data.draft %} · Draft{% endif %}</small>
@@ -21,3 +33,6 @@ permalink: /writing/
   {% endfor %}
 </ul>
 </nav>
+{% if collections.writing.length %}
+<script>{% include "./js/filter-writing.js" %}</script>
+{% endif %}

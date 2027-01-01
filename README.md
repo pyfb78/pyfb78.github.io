@@ -15,12 +15,12 @@ Open the local address printed by Eleventy (usually http://localhost:8080). Run 
 
 ## Editing the site
 
-- The home screen uses `site/_includes/home.njk`. The Writing index in `site/archive.njk` combines blog posts and thoughts. Both sections retain their individual topic archives.
+- The home screen uses `site/_includes/home.njk`. The Writing index in `site/archive.njk` combines blog posts and thoughts. Visitors can search the list and filter by tags from published entries.
 - Edit the About me page in `site/about-me.md` and the bibliography in `site/publications.md`.
 - Put project descriptions in `site/projects.md`. The full CV is `assets/Pavan_Yeddanapudi_CV.pdf`. Replace that file to update the CV.
 - Site metadata and the navigation are in `site/_data/`. Reusable layouts are in `site/_includes/`, and theme styles are in `site/css/styles.css`.
 - The Research index in `site/research.njk` reuses the Papers page. Projects remain at `/projects/`.
-- The black hole artwork is in `site/media/black-hole.webp`. The homepage pans the scene in `site/js/horizon.js` unless the visitor prefers reduced motion. The menu offers light, dark and black hole themes. The black hole theme keeps the artwork behind reading pages.
+- The black hole artwork is in `site/media/black-hole.webp`. The homepage pans the scene in `site/js/horizon.js` unless the visitor prefers reduced motion. The black hole theme is the default. The menu remembers a visitor’s choice of light, dark or black hole theme.
 
 ## Adding a blog post or thought
 

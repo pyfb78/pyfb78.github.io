@@ -1,18 +1,16 @@
 (() => {
   const root = document.documentElement;
-  const system = matchMedia("(prefers-color-scheme: dark)");
   let saved;
   try { saved = localStorage.getItem("theme"); } catch {}
-  if (!["light", "dark", "horizon"].includes(saved)) saved = null;
+  if (!["light", "dark", "horizon"].includes(saved)) saved = root.dataset.theme;
 
   function apply() {
-    root.dataset.theme = saved || (system.matches ? "dark" : "light");
+    root.dataset.theme = saved;
     for (const button of document.querySelectorAll("[data-mode]")) {
       button.setAttribute("aria-pressed", button.dataset.mode === root.dataset.theme);
     }
   }
   apply();
-  system.addEventListener("change", apply);
   document.addEventListener("DOMContentLoaded", () => {
     const group = document.querySelector(".themes");
     group.hidden = false;

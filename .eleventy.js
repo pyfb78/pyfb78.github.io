@@ -34,6 +34,8 @@ module.exports = function (config) {
   config.addCollection("writing", collection => collection
     .getFilteredByGlob(["site/posts/*.md", "site/thoughts/*.md"])
     .sort((a, b) => b.date - a.date));
+  config.addFilter("writingTopics", posts =>
+    [...new Set(posts.flatMap(post => post.data.tags || []))].sort());
   function addWritingCollections(folder, postsName, topicsName, defaultTopics) {
     const posts = collection => collection.getFilteredByGlob(`site/${folder}/*.md`)
       .sort((a, b) => b.date - a.date);
