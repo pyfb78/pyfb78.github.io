@@ -1,0 +1,19 @@
+---
+layout: page.njk
+title: Writing
+permalink: /writing/
+---
+<ul class="post-list">
+  {% for post in collections.writing %}
+  <li>
+    <small>{{ post.date | shortDate }}{% if post.data.draft %} · Draft{% endif %}</small>
+    <a href="{{ post.url }}">{{ post.data.title | escape }}</a>
+    {% set tags = post.data.tags %}
+    {% set navActive = post.data.navActive %}
+    {% include "post-tags.njk" %}
+  </li>
+  {% else %}
+  <li>No published writing yet.</li>
+  {% endfor %}
+</ul>
+<nav class="archives" aria-label="Browse writing by section"><a href="/blogs/">Blog</a> · <a href="/thoughts/">Thoughts</a></nav>

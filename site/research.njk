@@ -1,0 +1,12 @@
+---
+layout: page.njk
+title: Research
+---
+<section>
+  <h2><a href="/papers/">Papers</a></h2>
+  {{ collections.paperList[0].templateContent | safe }}
+</section>
+<section class="projects">
+  <h2><a href="/projects/">Projects</a></h2>
+  {{ collections.projectList[0].templateContent | replace("<h2>", "<h3>") | replace("</h2>", "</h3>") | safe }}
+</section>

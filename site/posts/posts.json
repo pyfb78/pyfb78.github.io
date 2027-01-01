@@ -1,1 +1,1 @@
-{ "layout": "post.njk", "sky": "moon" }
+{ "layout": "post.njk", "navActive": "/blogs/" }

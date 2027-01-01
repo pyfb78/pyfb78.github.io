@@ -1,5 +1,5 @@
 ---
-sky: saturn
+section: /research/
 tags: projectList
 layout: page.njk
 title: Projects

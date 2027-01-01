@@ -1,10 +1,10 @@
 ---
 layout: base.njk
-readingView: true
+section: /writing/
 navActive: /blogs/
 ---
 <article class="post">
-  <a href="{{ navActive }}">← All {{ navActive | replace("/", "") }}</a>
+  <a href="/writing/">← All writing</a>
   <header class="page-head">
   <h1>{{ title | escape }}</h1>
     <small>{{ page.date | longDate }}{% if draft %} · Draft{% endif %}{% if readingTime %} · {{ readingTime | escape }}{% endif %}{% if updated %} · Updated {{ updated | longDate }}{% endif %}</small>

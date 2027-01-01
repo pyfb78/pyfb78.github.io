@@ -9,8 +9,9 @@ module.exports = function (config) {
   });
   config.setLibrary("md", markdown);
   config.addPassthroughCopy({
-    "site/css": "css",
-    "site/js": "js",
+    "site/js/horizon.js": "js/horizon.js",
+    "node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2": "fonts/bricolage.woff2",
+    "node_modules/@fontsource/bricolage-grotesque/LICENSE": "fonts/bricolage-LICENSE.txt",
     "site/media": "media",
     "site/favicon.svg": "favicon.svg",
     assets: "assets",
@@ -27,6 +28,12 @@ module.exports = function (config) {
   config.addFilter("longDate", (date) => new Date(date).toLocaleDateString("en-US", {
     year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
   }));
+  config.addFilter("shortDate", (date) => new Date(date).toLocaleDateString("en-US", {
+    year: "numeric", month: "short", day: "2-digit", timeZone: "UTC",
+  }));
+  config.addCollection("writing", collection => collection
+    .getFilteredByGlob(["site/posts/*.md", "site/thoughts/*.md"])
+    .sort((a, b) => b.date - a.date));
   function addWritingCollections(folder, postsName, topicsName, defaultTopics) {
     const posts = collection => collection.getFilteredByGlob(`site/${folder}/*.md`)
       .sort((a, b) => b.date - a.date);

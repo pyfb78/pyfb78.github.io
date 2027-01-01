@@ -7,19 +7,15 @@
   <meta name="description" content="{{ (description or site.description) | escape }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="/fonts/bricolage.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
+  <script>{% include "../js/theme.js" %}</script>
   <style>{% include "../css/styles.css" %}</style>
   {% if content and 'class="katex"' in content %}<link rel="stylesheet" href="/math/katex.min.css">{% endif %}
-  <script>{% include "../js/theme.js" %}</script>
 </head>
-<body data-sky="{{ sky }}" class="{% if page.url == '/' %}home{% else %}interior{% endif %}{% if readingView %} reading-view{% endif %}">
+<body class="{% if page.url == '/' %}home{% else %}interior{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
   {% include "nav.njk" %}
-  <div class="shell">
-    <main id="main">{{ content | safe }}</main>
-    {% if page.url != "/" and not readingView %}{% include "sky.njk" %}{% endif %}
-  </div>
-  {% if sceneNames[sky] and not readingView %}
-  <script type="module" src="/js/observatory.js"></script>
-  {% endif %}
+  <main id="main">{{ content | safe }}</main>
 </body>
 </html>

@@ -1,22 +1,9 @@
 [
-  {
-    "title": "Projects",
-    "path": "/projects/"
-  },
-  {
-    "title": "Papers",
-    "path": "/papers/"
-  },
-  {
-    "title": "Blog",
-    "path": "/blogs/"
-  },
-  {
-    "title": "Thoughts",
-    "path": "/thoughts/"
-  },
-  {
-    "title": "About me",
-    "path": "/about-me/"
-  }
+  { "title": "About", "path": "/about-me/" },
+  { "title": "Writing", "path": "/writing/" },
+  { "title": "Research", "path": "/research/" },
+  { "title": "CV", "key": "cv" },
+  { "title": "GitHub", "key": "github" },
+  { "title": "Scholar", "key": "scholar" },
+  { "title": "Twitter", "key": "twitter" }
 ]

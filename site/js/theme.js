@@ -1,21 +1,28 @@
 (() => {
   const root = document.documentElement;
-  function apply(theme) {
-    root.dataset.theme = theme;
-    document.querySelector("#theme")?.setAttribute("aria-pressed", String(theme === "dark"));
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  let saved;
+  try { saved = localStorage.getItem("theme"); } catch {}
+  if (!["light", "dark", "horizon"].includes(saved)) saved = null;
+
+  function apply() {
+    root.dataset.theme = saved || (system.matches ? "dark" : "light");
+    for (const button of document.querySelectorAll("[data-mode]")) {
+      button.setAttribute("aria-pressed", button.dataset.mode === root.dataset.theme);
+    }
   }
-  let preferred;
-  try { preferred = localStorage.getItem("theme"); } catch {}
-  const sync = () => apply(preferred || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-  sync();
+  apply();
+  system.addEventListener("change", apply);
   document.addEventListener("DOMContentLoaded", () => {
-    const button = document.querySelector("#theme");
-    button.hidden = false;
-    sync();
-    button.addEventListener("click", () => {
-      preferred = root.dataset.theme === "dark" ? "light" : "dark";
-      apply(preferred);
-      try { localStorage.setItem("theme", preferred); } catch {}
+    const group = document.querySelector(".themes");
+    group.hidden = false;
+    apply();
+    group.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      saved = button.dataset.mode;
+      apply();
+      try { localStorage.setItem("theme", saved); } catch {}
     });
   });
 })();

@@ -1,14 +1,21 @@
-<header class="masthead">
-  <div class="mast-inner">
-    <a class="monogram" href="/" aria-label="pyfb78, home">
-      <img class="mark" src="/favicon.svg" width="26" height="26" alt="">
-      pyfb78
-    </a>
-    <nav class="topbar" aria-label="Primary">
-      {% for item in nav %}
-      <a href="{{ item.path }}"{% if page.url == item.path %} aria-current="page"{% elif navActive == item.path %} aria-current="location"{% endif %}>{{ item.title }}</a>
-      {% endfor %}
-    </nav>
-    <button hidden id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle color theme">◐</button>
-  </div>
-</header>
+<nav class="menu" aria-label="Primary">
+  <a class="mark" href="/" aria-label="Black hole, home" title="Black hole"{% if page.url == "/" %} aria-current="page"{% endif %}><img src="/favicon.svg" alt="" width="26" height="26"></a>
+  {% for item in nav %}
+    {% if item.key %}
+      <a href="{{ site[item.key] | escape }}" target="_blank" rel="noopener">{{ item.title }} ↬</a>
+    {% else %}
+      <a href="{{ item.path }}" data-label="{{ item.title }}"{% if page.url == item.path %} aria-current="page"{% elif section == item.path %} aria-current="location"{% endif %}>{{ item.title }}</a>
+    {% endif %}
+  {% endfor %}
+  <span class="themes" hidden role="group" aria-label="Color theme">
+    <button type="button" data-mode="light" title="Light" aria-label="Light theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+    <button type="button" data-mode="dark" title="Dark" aria-label="Dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a9.2 9.2 0 1 0 11 11A8 8 0 0 1 10 3Z"/></svg>
+    </button>
+    <button type="button" data-mode="horizon" title="Black hole" aria-label="Black hole theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-15 12 12)"><circle cx="12" cy="12" r="7"/><path d="M5 11Q-6 15 12 15T19 11"/></g></svg>
+    </button>
+  </span>
+</nav>

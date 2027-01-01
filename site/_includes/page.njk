@@ -3,6 +3,7 @@ layout: base.njk
 ---
 <header class="page-head" id="{{ page.fileSlug }}">
   <h1>{{ title }}</h1>
+  {% if note %}<small>{{ note }}</small>{% endif %}
   {% if description %}<p>{{ description }}</p>{% endif %}
 </header>
 <div class="reading">

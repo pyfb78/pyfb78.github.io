@@ -15,11 +15,12 @@ Open the local address printed by Eleventy (usually http://localhost:8080). Run 
 
 ## Editing the site
 
-- Edit the Markdown pages in `site/`. Home, Papers, Blogs, Thoughts, and About me each have their own page and sky. Blogs and Thoughts each have topic archives and individual entry pages.
+- The home screen uses `site/_includes/home.njk`. The Writing index in `site/archive.njk` combines blog posts and thoughts. Both sections retain their individual topic archives.
 - Edit the About me page in `site/about-me.md` and the bibliography in `site/publications.md`.
 - Put project descriptions in `site/projects.md`. The full CV is `assets/Pavan_Yeddanapudi_CV.pdf`. Replace that file to update the CV.
 - Site metadata and the navigation are in `site/_data/`. Reusable layouts are in `site/_includes/`, and theme styles are in `site/css/styles.css`.
-- The inline ASCII skies live in `site/js/observatory.js`. Use the arrows to switch scenes and the play/pause button to control motion. Reduced-motion preferences start the scene paused. Pages select their initial illustration through `sky` in front matter. Static illustrations and no-JavaScript fallbacks are generated in `site/_data/skies.js`.
+- The Research index in `site/research.njk` reuses the Papers and Projects pages.
+- The black hole artwork is in `site/media/horizon.webp` and `site/media/horizon-portrait.webp`. The homepage pans the scene in `site/js/horizon.js` unless the visitor prefers reduced motion. The menu offers light, dark and black hole themes. The black hole theme keeps the artwork behind reading pages.
 
 ## Adding a blog post or thought
 
