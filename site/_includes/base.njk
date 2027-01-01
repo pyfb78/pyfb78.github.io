@@ -6,7 +6,7 @@
   <title>{% if page.url != "/" %}{{ title | escape }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ (description or site.description) | escape }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ site.icon }}" type="image/svg+xml" sizes="any">
   <link rel="preload" as="font" href="/fonts/bricolage.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
   <script>{% include "../js/theme.js" %}</script>

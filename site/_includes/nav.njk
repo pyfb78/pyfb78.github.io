@@ -1,5 +1,5 @@
 <nav class="menu" aria-label="Primary">
-  <a class="mark" href="/" aria-label="Black hole, home" title="Black hole"{% if page.url == "/" %} aria-current="page"{% endif %}><img src="/favicon.svg" alt="" width="26" height="26"></a>
+  <a class="mark" href="/" aria-label="Black hole, home" title="Black hole"{% if page.url == "/" %} aria-current="page"{% endif %}><img src="{{ site.icon }}" alt="" width="26" height="26"></a>
   {% for item in nav %}
     {% if item.key %}
       <a href="{{ site[item.key] | escape }}" target="_blank" rel="noopener">{{ item.title }} ↬</a>
@@ -15,7 +15,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a9.2 9.2 0 1 0 11 11A8 8 0 0 1 10 3Z"/></svg>
     </button>
     <button type="button" data-mode="horizon" title="Black hole" aria-label="Black hole theme">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-15 12 12)"><circle cx="12" cy="12" r="7"/><path d="M5 11Q-6 15 12 15T19 11"/></g></svg>
+      <img src="{{ site.icon }}" alt="" width="20" height="20">
     </button>
   </span>
 </nav>
