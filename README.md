@@ -20,7 +20,7 @@ Open the local address printed by Eleventy (usually http://localhost:8080). Run 
 - Put project descriptions in `site/projects.md`. The full CV is `assets/Pavan_Yeddanapudi_CV.pdf`. Replace that file to update the CV.
 - Site metadata and the navigation are in `site/_data/`. Reusable layouts are in `site/_includes/`, and theme styles are in `site/css/styles.css`.
 - The Research & Preprints index in `site/research.njk` reuses the Papers page. Projects remain at `/projects/`.
-- The black hole artwork is in `site/media/black-hole.webp`. The homepage pans the scene in `site/js/horizon.js` unless the visitor prefers reduced motion. The black hole theme is the default. The menu remembers a visitor’s choice of light, dark or black hole theme.
+- The black hole artwork is in `site/media/black-hole.webp`. The homepage pans the scene in `site/js/horizon.js` unless the visitor prefers reduced motion. The black hole theme is the default. The menu remembers a visitor’s theme choice for the current tab session.
 
 ## Adding a blog post or thought
 

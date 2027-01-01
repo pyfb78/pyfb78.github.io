@@ -80,10 +80,9 @@ a { color: inherit; text-decoration: none; }
   height: 0;
   visibility: hidden;
 }
-.menu .mark { padding: 0; }
+.menu .mark { padding: 0; background: transparent; }
 .mark img { display: block; width: calc(1.35em + 4px); height: auto; }
 .menu [aria-current] { font-weight: 600; }
-.mark:is([aria-current], :hover, :focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
 .themes:not([hidden]) { display: inline-flex; }
 .themes button {
   background: transparent;
@@ -107,7 +106,7 @@ a { color: inherit; text-decoration: none; }
   stroke-width: 1.8;
   stroke-linecap: round;
 }
-.menu a:is(:hover, :focus-visible, [aria-current]),
+.menu a:not(.mark):is(:hover, :focus-visible, [aria-current]),
 .themes button:is(:hover, :focus-visible) { color: var(--paper); background: var(--accent); }
 
 /* The menu stays in flow, even when zoom makes it taller than the viewport. */

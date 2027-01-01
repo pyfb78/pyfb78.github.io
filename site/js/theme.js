@@ -1,7 +1,7 @@
 (() => {
   const root = document.documentElement;
   let saved;
-  try { saved = localStorage.getItem("theme"); } catch {}
+  try { saved = sessionStorage.getItem("theme"); } catch {}
   if (!["light", "dark", "horizon"].includes(saved)) saved = root.dataset.theme;
 
   function apply() {
@@ -20,7 +20,7 @@
       if (!button) return;
       saved = button.dataset.mode;
       apply();
-      try { localStorage.setItem("theme", saved); } catch {}
+      try { sessionStorage.setItem("theme", saved); } catch {}
     });
   });
 })();

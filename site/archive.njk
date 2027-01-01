@@ -18,12 +18,11 @@ permalink: /writing/
 <nav aria-label="Choose a post">
 <ul class="post-list">
   {% for post in collections.writing %}
-  <li data-topics="{% for tag in post.data.tags %}{{ tag | slugify }} {% endfor %}">
+  <li>
     <a href="{{ post.url }}">{{ post.data.title | escape }}</a>
     <div class="post-meta">
       <small>{{ post.date | shortDate }}{% if post.data.draft %} · Draft{% endif %}</small>
       {% set tags = post.data.tags %}
-      {% set navActive = post.data.navActive %}
       {% include "post-tags.njk" %}
     </div>
     {% if post.data.blurb %}<p>{{ post.data.blurb | escape }}</p>{% endif %}
