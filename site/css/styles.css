@@ -52,7 +52,7 @@ a { color: inherit; text-decoration: none; }
   margin-inline: auto;
   padding-inline: 1.5rem;
 }
-.writing .menu, .writing main {
+.writing main {
   width: min(100%, 848px);
   padding-inline: clamp(1rem, 3vw, 1.5rem);
 }
@@ -193,7 +193,7 @@ h1, h2, h3, h4 {
 }
 h1 { font-size: clamp(2.125rem, 1.5rem + 3vw, 2.75rem); }
 h2 { margin: 2rem 0 1rem; font-size: 1.75rem; }
-h3, .record h2 { margin: 1.5rem 0 .75rem; font-size: 1.375rem; line-height: 1.3; }
+h3, .record h2, .citation h2 { margin: 1.5rem 0 .75rem; font-size: 1.375rem; line-height: 1.3; }
 h4 { margin: 1.5rem 0 .5rem; }
 p { margin: 0 0 1.25rem; text-wrap: pretty; }
 strong { font-weight: 600; }
@@ -216,11 +216,11 @@ small, .paper-links { font-size: 1rem; line-height: 1.45; color: var(--muted); }
   .profile-head { margin-bottom: 1.5rem; }
   .profile-head + p { clear: both; }
 }
-.citation h3 { margin: 0 0 .5rem; }
+.citation h2 { margin: 0 0 .5rem; }
 .citation p { margin: 0 0 .25rem; line-height: 1.45; }
 .paper-links span { color: var(--accent); }
-.interior main :is(.citation h3, .record h2) a { border: 0; background: none; }
-.interior main :is(.citation h3, .record h2) a:is(:hover, :focus-visible) { color: var(--accent); }
+.interior main :is(.citation h2, .record h2) a { border: 0; background: none; }
+.interior main :is(.citation h2, .record h2) a:is(:hover, :focus-visible) { color: var(--accent); }
 
 .topics { font-size: 1rem; }
 .filters:not([hidden]), .topic-options {
