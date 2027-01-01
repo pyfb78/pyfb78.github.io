@@ -204,19 +204,27 @@ small, .paper-links { font-size: 1rem; line-height: 1.45; color: var(--muted); }
 }
 .interior main a:is(:hover, :focus-visible, [aria-current]) { background-size: 100% 100%; color: var(--paper); }
 .portrait { width: 27%; float: right; margin: .2rem 0 1rem 1.3rem; }
+.profile-photo { float: left; width: 27%; height: auto; margin: .2rem 1.5rem 1rem 0; }
+.profile-head { display: flow-root; }
+.profile-head h1 { font-size: clamp(1.75rem, 5.8vw, 2.375rem); text-wrap: balance; }
+@media (max-width: 36rem) {
+  .profile-photo { margin-right: 1rem; }
+  .profile-head { margin-bottom: 1.5rem; }
+  .profile-head + p { clear: both; }
+}
 .citation h3 { margin: 0 0 .5rem; }
 .citation p { margin: 0 0 .25rem; line-height: 1.45; }
 .paper-links span { color: var(--accent); }
-.projects h3 { margin-bottom: .5rem; }
 .interior main :is(.citation h3, .record h2) a { border: 0; background: none; }
 .interior main :is(.citation h3, .record h2) a:is(:hover, :focus-visible) { color: var(--accent); }
 
-.topics, .archives { font-size: 1rem; }
-.archives { margin-top: 2rem; }
+.topics { font-size: 1rem; }
 .post-list, .post-tags { list-style: none; padding: 0; margin: 0; }
-.post-list > li { display: grid; grid-template-columns: 6.6rem 1fr 9rem; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+.post-list > li { margin-bottom: 2rem; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-block: .6rem; }
 .post-list small { font-variant-numeric: tabular-nums; }
 .interior main .post-list > li > a {
+  display: block;
   font: 700 1.375rem/1.3 Bricolage, system-ui, sans-serif;
   letter-spacing: -.015em;
   border: none;
@@ -226,7 +234,6 @@ small, .paper-links { font-size: 1rem; line-height: 1.45; color: var(--muted); }
 .interior main .post-list > li > a:is(:hover, :focus-visible) { color: var(--ink); }
 .topics, .post-tags { display: flex; flex-wrap: wrap; gap: .4rem .8rem; }
 .post-tags { font-size: .8125rem; gap: .35rem; }
-.post-list .post-tags { justify-content: flex-end; }
 .interior main .post-tags a {
   display: block;
   padding: 0 .45rem;
@@ -247,10 +254,6 @@ small, .paper-links { font-size: 1rem; line-height: 1.45; color: var(--muted); }
 .reading :is(pre, code, th) { background: var(--soft); }
 .reading pre { padding: 1rem; font-size: .85rem; }
 .reading :is(td, th) { padding: .25em .5em; }
-@media (max-width: 40rem) {
-  .post-list > li { grid-template-columns: 1fr; gap: .6rem; justify-items: start; }
-  .post-list .post-tags { justify-content: flex-start; }
-}
 @media (prefers-reduced-motion: reduce) {
   .interior main a { transition: none; }
 }
