@@ -10,11 +10,11 @@ function scatter() {
   dust.height = Math.round(dust.clientHeight * scale);
   ctx.scale(scale, scale);
   const w = dust.clientWidth, h = dust.clientHeight;
-  for (let i = 0; i < w * h / 3700; i++) {
+  for (let i = 0; i < w * h / 8100; i++) {
     const x = Math.random() * w, y = Math.random() * h;
-    // Leave the event horizon and the terrain clear.
-    if (y > h * .81 || Math.hypot(x - w / 2, y - h / 2) < Math.max(w * .16, h * .28)) continue;
-    ctx.fillStyle = 'rgba(255, 212, 167, ' + (.15 + Math.random() * .56) + ')';
+    // Keep the added stars away from the ship and accretion disk.
+    if (y > h * .33 && y < h * .88) continue;
+    ctx.fillStyle = 'rgba(246, 227, 220, ' + (.09 + Math.random() * .35) + ')';
     ctx.beginPath();
     ctx.arc(x, y, .35 + Math.random() ** 4 * 1.2, 0, Math.PI * 2);
     ctx.fill();
